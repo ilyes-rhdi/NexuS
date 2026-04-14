@@ -1,0 +1,17 @@
+[
+  {
+    "slug": "approach-to-chest-pain",
+    "title": "Approach to Chest Pain in Clinical History Taking",
+    "type": "handout",
+    "summary": "A concise framework for structured chest pain assessment, red flags, and reasoning checkpoints.",
+    "content": "When assessing chest pain, start with onset, provocation, quality, radiation, severity, and timing. Then ask about associated symptoms such as shortness of breath, nausea, diaphoresis, palpitations, cough, or syncope. Clarify cardiovascular risk factors, medication use, and prior cardiac history. Red flags include pain at rest with diaphoresis, hemodynamic instability, syncope, or symptoms suggestive of acute coronary syndrome, pulmonary embolism, or aortic catastrophe. Clinical reasoning should stay broad early, then narrow using pattern recognition plus risk factors."
+  },
+  {
+    "slug": "abdominal-pain-reasoning",
+    "title": "Abdominal Pain Reasoning for Early Learners",
+    "type": "article",
+    "summary": "A study-oriented overview of abdominal pain location, red flags, and useful questioning habits.",
+    "content": "Abdominal pain evaluation begins with the site of pain, onset, progression, character, severity, aggravating and relieving factors, bowel symptoms, urinary symptoms, gynecologic context when relevant, appetite, vomiting, and fever. Learners should remember that migration of pain, guarding, systemic upset, and inability to tolerate oral intake may signal a more urgent surgical process. Strong clinical reasoning requires asking about alternatives instead of anchoring too early on one diagnosis."
+  }
+]
+

@@ -1,0 +1,148 @@
+[
+  {
+    "slug": "chest-pain",
+    "title": "Chest Pain While Climbing Stairs",
+    "chiefComplaint": "Chest pain",
+    "difficulty": "intermediate",
+    "data": {
+      "persona": {
+        "name": "Musa Bello",
+        "age": 58,
+        "gender": "male",
+        "occupation": "bus driver",
+        "demeanor": "worried but cooperative"
+      },
+      "openingStatement": "I've had this tight pain in my chest since this morning.",
+      "appearance": "The patient looks anxious and mildly sweaty but is speaking in full sentences.",
+      "topicResponses": {
+        "onset": "It started about two hours ago while I was climbing a flight of stairs.",
+        "location": "It is right in the middle of my chest.",
+        "character": "It feels like a heavy tight pressure.",
+        "severity": "About seven out of ten.",
+        "radiation": "Yes, it sometimes spreads into my left shoulder and arm.",
+        "timing": "It has been there most of the time since it started, maybe easing a little when I sit still.",
+        "associated_symptoms": "I have felt short of breath, sweaty, and a bit nauseated.",
+        "aggravating_factors": "Walking or going up stairs makes it worse.",
+        "relieving_factors": "Rest helps a little, but it does not go away fully.",
+        "red_flags": "I felt a bit lightheaded, but I did not faint.",
+        "past_medical_history": "I have high blood pressure and high cholesterol.",
+        "medications": "I take amlodipine. I stopped my cholesterol tablets a few months ago.",
+        "allergies": "No known drug allergies.",
+        "social_history": "I smoke about half a pack per day and I do not exercise much.",
+        "family_history": "My older brother had a heart attack at around sixty.",
+        "ideas_concerns_expectations": "I am scared this could be something serious with my heart."
+      },
+      "expectedDiagnosticAxes": [
+        "acute coronary syndrome",
+        "stable or unstable angina",
+        "pulmonary embolism",
+        "aortic pathology",
+        "non-cardiac chest pain"
+      ],
+      "mustAskTopics": [
+        "onset",
+        "location",
+        "character",
+        "severity",
+        "radiation",
+        "associated_symptoms",
+        "aggravating_factors",
+        "relieving_factors",
+        "past_medical_history",
+        "medications",
+        "social_history",
+        "family_history"
+      ],
+      "redFlagTopics": [
+        "associated_symptoms",
+        "red_flags",
+        "past_medical_history"
+      ],
+      "commonStudentMistakes": [
+        "Anchoring too early on reflux without asking exertional features.",
+        "Missing cardiovascular risk factors.",
+        "Failing to ask about radiation and associated autonomic symptoms."
+      ],
+      "evaluationRubric": [
+        "Focused history structure",
+        "Coverage of urgent red flags",
+        "Quality of diagnostic reasoning",
+        "Communication and empathy",
+        "Safety-net awareness"
+      ]
+    }
+  },
+  {
+    "slug": "abdominal-pain",
+    "title": "Migrating Right Lower Quadrant Abdominal Pain",
+    "chiefComplaint": "Abdominal pain",
+    "difficulty": "intro",
+    "data": {
+      "persona": {
+        "name": "Adaeze Okafor",
+        "age": 23,
+        "gender": "female",
+        "occupation": "university student",
+        "demeanor": "uncomfortable and worried"
+      },
+      "openingStatement": "My stomach has been hurting since yesterday and it is getting worse.",
+      "appearance": "The patient is lying still and looks uncomfortable.",
+      "topicResponses": {
+        "onset": "It started as a vague pain around my belly button yesterday afternoon.",
+        "location": "Now it is mostly low down on the right side.",
+        "character": "It is a sharp pain when I move and a constant ache when I stay still.",
+        "severity": "About six out of ten, maybe seven when I walk.",
+        "timing": "It has gradually become worse since yesterday.",
+        "associated_symptoms": "I feel nauseated and I do not want to eat anything.",
+        "aggravating_factors": "Walking and coughing make it worse.",
+        "relieving_factors": "Keeping still helps a little.",
+        "bowel_symptoms": "No diarrhea and I opened my bowels normally yesterday.",
+        "urinary_symptoms": "No burning or urinary frequency.",
+        "fever": "I felt hot overnight and had chills.",
+        "gynecologic_history": "My last menstrual period was about two weeks ago and it was normal. I am not pregnant as far as I know.",
+        "past_medical_history": "I am usually healthy and I have never had surgery.",
+        "medications": "I only took some paracetamol.",
+        "allergies": "No known allergies.",
+        "ideas_concerns_expectations": "I am worried it might need surgery because it keeps getting worse."
+      },
+      "expectedDiagnosticAxes": [
+        "appendicitis",
+        "gastroenteritis",
+        "urinary tract pathology",
+        "gynecologic causes of abdominal pain"
+      ],
+      "mustAskTopics": [
+        "onset",
+        "location",
+        "character",
+        "severity",
+        "associated_symptoms",
+        "aggravating_factors",
+        "relieving_factors",
+        "bowel_symptoms",
+        "urinary_symptoms",
+        "fever",
+        "gynecologic_history",
+        "past_medical_history"
+      ],
+      "redFlagTopics": [
+        "fever",
+        "gynecologic_history",
+        "associated_symptoms"
+      ],
+      "commonStudentMistakes": [
+        "Skipping menstrual and pregnancy-related questions.",
+        "Failing to notice migration of pain.",
+        "Not asking about fever and appetite."
+      ],
+      "evaluationRubric": [
+        "Structured abdominal pain history",
+        "Appropriate safety screening",
+        "Reasoning across surgical and non-surgical causes",
+        "Communication and empathy",
+        "Clear next-step thinking"
+      ]
+    }
+  }
+]
+
