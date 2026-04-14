@@ -1,0 +1,272 @@
+:root {
+  --bg: #f3efe6;
+  --surface: rgba(255, 251, 245, 0.82);
+  --surface-strong: #fffaf2;
+  --surface-contrast: #183349;
+  --line: rgba(24, 51, 73, 0.12);
+  --ink: #173041;
+  --muted: #5d7281;
+  --accent: #0f8b8d;
+  --accent-soft: rgba(15, 139, 141, 0.14);
+  --warning: #c96b3b;
+  --shadow: 0 20px 60px rgba(23, 48, 65, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background:
+    radial-gradient(circle at top left, rgba(15, 139, 141, 0.1), transparent 22rem),
+    radial-gradient(circle at bottom right, rgba(201, 107, 59, 0.14), transparent 18rem),
+    var(--bg);
+  color: var(--ink);
+  font-family:
+    "Segoe UI",
+    ui-sans-serif,
+    sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+.eyebrow {
+  margin: 0 0 0.35rem;
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.login-page {
+  display: grid;
+  min-height: 100vh;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 2rem;
+  padding: 3rem;
+}
+
+.login-hero,
+.login-card,
+.panel,
+.workspace-loader__panel {
+  border: 1px solid var(--line);
+  border-radius: 1.5rem;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(12px);
+}
+
+.login-hero {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 3rem;
+}
+
+.login-hero h1 {
+  margin: 0 0 1rem;
+  max-width: 12ch;
+  font-size: clamp(2.6rem, 5vw, 4.8rem);
+  line-height: 0.95;
+}
+
+.login-hero p:last-child {
+  max-width: 36rem;
+  color: var(--muted);
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+.login-card {
+  align-self: center;
+  padding: 2.25rem;
+}
+
+.form-stack {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.field input {
+  border: 1px solid var(--line);
+  border-radius: 0.95rem;
+  background: var(--surface-strong);
+  padding: 0.9rem 1rem;
+}
+
+.button {
+  border: 0;
+  border-radius: 999px;
+  background: var(--accent);
+  color: white;
+  cursor: pointer;
+  padding: 0.9rem 1.2rem;
+  transition:
+    transform 180ms ease,
+    opacity 180ms ease;
+}
+
+.button:hover {
+  transform: translateY(-1px);
+}
+
+.button--secondary,
+.button--ghost {
+  background: var(--accent-soft);
+  color: var(--surface-contrast);
+}
+
+.form-error {
+  margin: 0;
+  color: #b44333;
+}
+
+.app-shell {
+  display: grid;
+  min-height: 100vh;
+  grid-template-columns: 18rem 1fr;
+}
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-right: 1px solid var(--line);
+  background: rgba(15, 30, 44, 0.96);
+  color: #f6f0e8;
+  padding: 2rem 1.25rem;
+}
+
+.brand-mark {
+  display: grid;
+  width: 3rem;
+  height: 3rem;
+  place-items: center;
+  border-radius: 1rem;
+  background: linear-gradient(135deg, var(--accent), #6bc4bd);
+  color: #0f2234;
+  font-size: 1.3rem;
+  font-weight: 800;
+}
+
+.sidebar__brand-copy h1 {
+  margin: 0.5rem 0 0;
+}
+
+.sidebar__nav,
+.sidebar__footer {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.nav-link {
+  border-radius: 0.95rem;
+  padding: 0.85rem 1rem;
+  color: rgba(246, 240, 232, 0.8);
+}
+
+.nav-link--active,
+.nav-link:hover {
+  background: rgba(246, 240, 232, 0.09);
+  color: #fffaf2;
+}
+
+.workspace {
+  padding: 2rem;
+}
+
+.workspace__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.workspace__header h2 {
+  margin: 0;
+  font-size: clamp(2rem, 3vw, 3rem);
+}
+
+.workspace__description,
+.panel p {
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.workspace__user-card {
+  display: grid;
+  gap: 0.2rem;
+  min-width: 14rem;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: rgba(255, 250, 242, 0.74);
+  padding: 1rem 1.15rem;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.panel {
+  padding: 1.4rem;
+}
+
+.panel h3 {
+  margin-top: 0;
+}
+
+.panel--notice {
+  margin-top: 1rem;
+}
+
+.workspace-loader {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  padding: 2rem;
+}
+
+.workspace-loader__panel {
+  max-width: 30rem;
+  padding: 2rem;
+}
+
+@media (max-width: 960px) {
+  .login-page,
+  .app-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .card-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .workspace__header {
+    flex-direction: column;
+  }
+}
+
