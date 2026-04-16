@@ -51,9 +51,9 @@ func Load() (Config, error) {
 		AIServiceBaseURL:  env("API_AI_SERVICE_BASE_URL", "http://localhost:8000"),
 		JWTSecret:         env("API_JWT_SECRET", "change-me"),
 		JWTTTL:            jwtTTL,
-		DemoUserEmail:     env("DEMO_USER_EMAIL", "student@nexus.local"),
+		DemoUserEmail:     env("DEMO_USER_EMAIL", "student@clinical-atelier.local"),
 		DemoUserPassword:  env("DEMO_USER_PASSWORD", "Passw0rd!"),
-		DemoAdminEmail:    env("DEMO_ADMIN_EMAIL", "admin@nexus.local"),
+		DemoAdminEmail:    env("DEMO_ADMIN_EMAIL", "admin@clinical-atelier.local"),
 		DemoAdminPassword: env("DEMO_ADMIN_PASSWORD", "Passw0rd!"),
 	}, nil
 }

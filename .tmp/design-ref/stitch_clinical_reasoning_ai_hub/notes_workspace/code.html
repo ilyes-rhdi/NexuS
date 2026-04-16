@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Notes Workspace | The Clinical Atelier</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-fixed": "#cbe7f5",
+                        "primary-container": "#004eea",
+                        "on-primary": "#ffffff",
+                        "surface-bright": "#f7f9fb",
+                        "tertiary": "#005245",
+                        "background": "#f7f9fb",
+                        "on-tertiary-fixed": "#00201a",
+                        "tertiary-fixed": "#68fadd",
+                        "inverse-primary": "#b6c4ff",
+                        "outline-variant": "#c2c6d4",
+                        "inverse-surface": "#2d3133",
+                        "on-secondary-fixed": "#021f29",
+                        "on-surface-variant": "#424752",
+                        "on-primary-container": "#d1d8ff",
+                        "on-primary-fixed": "#001550",
+                        "primary-fixed": "#dce1ff",
+                        "tertiary-container": "#006c5c",
+                        "inverse-on-surface": "#eff1f3",
+                        "surface-container": "#eceef0",
+                        "primary": "#003bb4",
+                        "error": "#ba1a1a",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-high": "#e6e8ea",
+                        "on-secondary-container": "#4e6874",
+                        "surface-variant": "#e0e3e5",
+                        "surface-dim": "#d8dadc",
+                        "error-container": "#ffdad6",
+                        "surface-container-highest": "#e0e3e5",
+                        "on-error-container": "#93000a",
+                        "primary-fixed-dim": "#b6c4ff",
+                        "on-tertiary-fixed-variant": "#005145",
+                        "on-tertiary-container": "#5ef1d5",
+                        "on-secondary": "#ffffff",
+                        "surface-container-low": "#f2f4f6",
+                        "tertiary-fixed-dim": "#44ddc1",
+                        "on-background": "#191c1e",
+                        "outline": "#727783",
+                        "on-secondary-fixed-variant": "#304a55",
+                        "on-error": "#ffffff",
+                        "surface": "#f7f9fb",
+                        "on-surface": "#191c1e",
+                        "secondary": "#48626e",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-fixed-variant": "#003ab2",
+                        "surface-tint": "#004ee8",
+                        "secondary-fixed-dim": "#afcbd8",
+                        "secondary-container": "#cbe7f5"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f9fb;
+            color: #191c1e;
+        }
+        h1, h2, h3 {
+            font-family: 'Manrope', sans-serif;
+        }
+    </style>
+</head>
+<body class="flex min-h-screen overflow-hidden">
+<!-- SideNavBar (Authority: JSON) -->
+<aside class="fixed left-0 top-0 h-full z-40 overflow-y-auto px-4 py-6 bg-slate-100 dark:bg-slate-900 h-screen w-64 border-r-0 transition-all duration-200 ease-in-out">
+<div class="mb-10 px-2">
+<h1 class="text-lg font-bold tracking-tight text-slate-900 dark:text-slate-100">The Clinical Atelier</h1>
+<p class="text-[10px] uppercase tracking-widest text-slate-500 mt-1 font-semibold">Expert Workspace</p>
+</div>
+<nav class="space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-colors font-['Manrope'] text-sm font-medium" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-colors font-['Manrope'] text-sm font-medium" href="#">
+<span class="material-symbols-outlined" data-icon="forum">forum</span>
+<span>Chat</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-colors font-['Manrope'] text-sm font-medium" href="#">
+<span class="material-symbols-outlined" data-icon="menu_book">menu_book</span>
+<span>Library</span>
+</a>
+<!-- Active State: Notes (Contextual) -->
+<a class="flex items-center gap-3 px-3 py-2 bg-white dark:bg-slate-800 text-blue-700 dark:text-blue-400 shadow-sm rounded-lg font-['Manrope'] text-sm font-medium" href="#">
+<span class="material-symbols-outlined" data-icon="edit_note">edit_note</span>
+<span>Notes</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-colors font-['Manrope'] text-sm font-medium" href="#">
+<span class="material-symbols-outlined" data-icon="model_training">model_training</span>
+<span>Simulations</span>
+</a>
+</nav>
+<div class="mt-auto pt-10 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-colors font-['Manrope'] text-sm font-medium" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span>Settings</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-colors font-['Manrope'] text-sm font-medium" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span>Support</span>
+</a>
+<div class="pt-6 px-3 flex items-center gap-3">
+<img class="w-8 h-8 rounded-full object-cover" data-alt="Portrait of a professional medical practitioner in a clinical setting with soft natural lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA4TOuaeJ0unAbdcF7gtlOoP5FsRRlUjoN-v3UVMddsJCNlUNUopT5HUzTP6mNA23BAjlrY0TZ_v3ApWCNcXMMt53eGlUoM86eiuaLnt-NN0q_AN0Lqzf64j1MiB2QuFvHgTVL2A7rN4X3Adko1tITEXFrC0OSpbwcM5c38Yl4Ab8mH9m9ewKeNfVdo81_90DR63hfry-w0D5DThDGB66yb1B5PHYdZcBe1tXzJub4IzHk5Us8hkCt0Y6x1zNz65PWwc92PwIw36jY"/>
+<div class="overflow-hidden">
+<p class="text-xs font-bold text-slate-900 dark:text-slate-100 truncate">Dr. Smith</p>
+<p class="text-[10px] text-slate-500 truncate">Medical Practitioner</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Canvas -->
+<main class="flex-1 ml-64 flex flex-col min-h-screen bg-surface">
+<!-- TopNavBar (Authority: JSON) -->
+<header class="flex items-center justify-between px-8 w-full h-16 sticky top-0 z-30 bg-white/80 dark:bg-slate-950/80 backdrop-blur-md border-b border-slate-100 dark:border-slate-800">
+<div class="flex items-center flex-1 max-w-xl">
+<div class="relative w-full group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-lg">search</span>
+<input class="w-full bg-surface-container-low border-none rounded-full py-2 pl-10 pr-4 text-sm focus:ring-2 focus:ring-blue-500/20 placeholder:text-slate-400 transition-all" placeholder="Search notes and resources..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4 ml-8">
+<button class="p-2 text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-900 rounded-full transition-colors">
+<span class="material-symbols-outlined" data-icon="history_edu">history_edu</span>
+</button>
+<button class="p-2 text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-900 rounded-full transition-colors relative">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-primary rounded-full border-2 border-white"></span>
+</button>
+</div>
+</header>
+<!-- Workspace Container -->
+<div class="flex flex-1 overflow-hidden">
+<!-- Notes Sub-navigation (Left Pane) -->
+<nav class="w-72 bg-surface-container-high/40 p-6 overflow-y-auto space-y-8">
+<section>
+<h3 class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-4 px-2">Workspace</h3>
+<div class="space-y-1">
+<button class="w-full text-left px-3 py-2 rounded-xl bg-surface-container-lowest shadow-sm flex items-center gap-3 text-sm font-medium text-primary">
+<span class="material-symbols-outlined text-lg" data-icon="folder_open">folder_open</span>
+<span>Cases</span>
+</button>
+<button class="w-full text-left px-3 py-2 rounded-xl hover:bg-surface-container-low flex items-center gap-3 text-sm font-medium text-slate-600 transition-colors">
+<span class="material-symbols-outlined text-lg" data-icon="science">science</span>
+<span>Research</span>
+</button>
+<button class="w-full text-left px-3 py-2 rounded-xl hover:bg-surface-container-low flex items-center gap-3 text-sm font-medium text-slate-600 transition-colors">
+<span class="material-symbols-outlined text-lg" data-icon="body_system">body_system</span>
+<span>Anatomy</span>
+</button>
+</div>
+</section>
+<section>
+<div class="flex items-center justify-between mb-4 px-2">
+<h3 class="text-xs font-bold text-slate-400 uppercase tracking-widest">Recent Notes</h3>
+<span class="material-symbols-outlined text-sm text-slate-400 cursor-pointer">add</span>
+</div>
+<div class="space-y-3">
+<div class="p-3 rounded-xl border border-transparent hover:border-outline-variant/20 hover:bg-white transition-all cursor-pointer group">
+<h4 class="text-sm font-semibold text-slate-800 mb-1">Differential Diagnosis: Chest Pain</h4>
+<p class="text-xs text-slate-500 line-clamp-1">Rule out ACS and PE before considering musculoskeletal...</p>
+<span class="text-[10px] text-slate-400 mt-2 block">2 hours ago</span>
+</div>
+<div class="p-3 rounded-xl border border-transparent hover:border-outline-variant/20 hover:bg-white transition-all cursor-pointer">
+<h4 class="text-sm font-semibold text-slate-800 mb-1">Pharmacology: ACE Inhibitors</h4>
+<p class="text-xs text-slate-500 line-clamp-1">Reviewing mechanism of action and common side effects...</p>
+<span class="text-[10px] text-slate-400 mt-2 block">Yesterday</span>
+</div>
+<div class="p-3 rounded-xl border border-transparent hover:border-outline-variant/20 hover:bg-white transition-all cursor-pointer">
+<h4 class="text-sm font-semibold text-slate-800 mb-1">Grand Rounds: Neuro-oncology</h4>
+<p class="text-xs text-slate-500 line-clamp-1">Notes from Dr. Chen's presentation on glioblastoma...</p>
+<span class="text-[10px] text-slate-400 mt-2 block">3 days ago</span>
+</div>
+</div>
+</section>
+</nav>
+<!-- Editor Pane (Right Pane) -->
+<div class="flex-1 bg-surface-container-lowest overflow-y-auto relative">
+<div class="max-w-3xl mx-auto py-16 px-12">
+<!-- Title Section -->
+<div class="mb-10">
+<div class="flex items-center gap-2 text-slate-400 text-xs mb-4">
+<span>Cases</span>
+<span class="material-symbols-outlined text-xs">chevron_right</span>
+<span class="font-medium text-slate-500">Internal Medicine</span>
+</div>
+<h1 class="text-4xl font-extrabold text-on-surface tracking-tight leading-tight">Differential Diagnosis: Chest Pain</h1>
+</div>
+<!-- Editor Content -->
+<article class="prose prose-slate max-w-none space-y-6">
+<section>
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-primary text-xl" data-icon="emergency">emergency</span>
+<h2 class="text-xl font-bold text-slate-900 m-0">Critical Path Exclusions</h2>
+</div>
+<p class="text-slate-600 leading-relaxed font-body">
+                                When presenting with acute chest pain, the first clinical priority is to identify and exclude life-threatening causes. The "Big Five" differentials require immediate investigation:
+                            </p>
+<ul class="space-y-4 my-6">
+<li class="flex items-start gap-4 p-4 rounded-xl bg-surface-container-low/50 border-l-4 border-primary shadow-sm">
+<div class="flex-1">
+<div class="flex items-center justify-between mb-1">
+<span class="font-bold text-slate-900">1. Acute Coronary Syndrome (ACS)</span>
+<span class="px-2 py-0.5 rounded-full bg-error-container text-on-error-container text-[10px] font-bold uppercase">Critical</span>
+</div>
+<p class="text-sm text-slate-600">Consider ECG changes (ST-elevation/depression) and troponin rise. Presenting symptoms: diaphoresis, radiation to jaw or left arm.</p>
+</div>
+</li>
+<li class="flex items-start gap-4 p-4 rounded-xl bg-surface-container-low/50 border-l-4 border-primary shadow-sm">
+<div class="flex-1">
+<div class="flex items-center justify-between mb-1">
+<span class="font-bold text-slate-900">2. Pulmonary Embolism (PE)</span>
+<button class="flex items-center gap-1 text-[10px] font-bold text-primary hover:underline">
+<span class="material-symbols-outlined text-xs" data-icon="link">link</span>
+                                                LINK TO LIBRARY: Wells' Criteria
+                                            </button>
+</div>
+<p class="text-sm text-slate-600">Sudden onset dyspnea, pleuritic pain, hemoptysis. Assess risk factors: recent surgery, prolonged immobility.</p>
+</div>
+</li>
+</ul>
+</section>
+<section class="mt-12">
+<h2 class="text-xl font-bold text-slate-900 mb-4">Diagnostic Workup</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="p-6 bg-surface border-2 border-dashed border-outline-variant/30 rounded-xl relative group hover:border-primary/30 transition-colors">
+<h3 class="text-sm font-bold text-slate-900 mb-2">Cardiac Markers</h3>
+<p class="text-xs text-slate-500">Troponin I/T levels. Note that troponin levels may take 2-4 hours to rise significantly post-ischemia.</p>
+<button class="absolute bottom-4 right-4 p-1 rounded-lg bg-surface-container-high text-slate-400 opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-sm">edit</span>
+</button>
+</div>
+<div class="p-6 bg-surface border-2 border-dashed border-outline-variant/30 rounded-xl relative group hover:border-primary/30 transition-colors">
+<h3 class="text-sm font-bold text-slate-900 mb-2">Imaging Priorities</h3>
+<p class="text-xs text-slate-500">Chest X-Ray (CXR) to exclude pneumothorax or widened mediastinum. Consider CTPA for suspected PE.</p>
+<button class="absolute bottom-4 right-4 p-1 rounded-lg bg-surface-container-high text-slate-400 opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-sm">edit</span>
+</button>
+</div>
+</div>
+</section>
+</article>
+<!-- AI Suggested Snippets (Floating/Contextual) -->
+<div class="mt-16 pt-12 border-t border-slate-100">
+<div class="flex items-center gap-2 mb-6">
+<span class="material-symbols-outlined text-primary-container" data-icon="bolt" style="font-variation-settings: 'FILL' 1;">bolt</span>
+<h3 class="text-sm font-bold text-slate-500 uppercase tracking-widest">AI Suggested Snippets</h3>
+</div>
+<div class="grid grid-cols-1 gap-3">
+<div class="p-4 rounded-xl bg-primary/5 border border-primary/10 flex items-start justify-between group hover:bg-primary/10 transition-colors cursor-pointer">
+<div>
+<p class="text-sm font-medium text-slate-900 mb-1">Standard Presentation: Aortic Dissection</p>
+<p class="text-xs text-slate-500">"Sudden onset, 'tearing' or 'ripping' pain radiating to the back. Unequal blood pressures in limbs..."</p>
+</div>
+<span class="material-symbols-outlined text-primary text-lg opacity-0 group-hover:opacity-100 transition-opacity">add_circle</span>
+</div>
+<div class="p-4 rounded-xl bg-primary/5 border border-primary/10 flex items-start justify-between group hover:bg-primary/10 transition-colors cursor-pointer">
+<div>
+<p class="text-sm font-medium text-slate-900 mb-1">GI Differentials</p>
+<p class="text-xs text-slate-500">"GERD, Esophageal Spasm, Boerhaave Syndrome. Relieved by nitrates or antacids..."</p>
+</div>
+<span class="material-symbols-outlined text-primary text-lg opacity-0 group-hover:opacity-100 transition-opacity">add_circle</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Floating Utility Bar -->
+<div class="fixed bottom-10 left-1/2 -translate-x-1/2 ml-32 flex items-center gap-2 bg-white/80 backdrop-blur-xl border border-white/50 shadow-[0px_12px_32px_rgba(25,28,30,0.1)] rounded-full px-4 py-2">
+<button class="p-2 hover:bg-slate-100 rounded-lg text-slate-600 transition-colors">
+<span class="material-symbols-outlined" data-icon="format_bold">format_bold</span>
+</button>
+<button class="p-2 hover:bg-slate-100 rounded-lg text-slate-600 transition-colors">
+<span class="material-symbols-outlined" data-icon="format_italic">format_italic</span>
+</button>
+<button class="p-2 hover:bg-slate-100 rounded-lg text-slate-600 transition-colors">
+<span class="material-symbols-outlined" data-icon="format_list_bulleted">format_list_bulleted</span>
+</button>
+<div class="h-4 w-[1px] bg-slate-200 mx-2"></div>
+<button class="p-2 hover:bg-slate-100 rounded-lg text-slate-600 transition-colors">
+<span class="material-symbols-outlined" data-icon="add_link">add_link</span>
+</button>
+<button class="p-2 hover:bg-slate-100 rounded-lg text-slate-600 transition-colors">
+<span class="material-symbols-outlined" data-icon="image">image</span>
+</button>
+<div class="h-4 w-[1px] bg-slate-200 mx-2"></div>
+<button class="flex items-center gap-2 px-4 py-1.5 bg-primary text-white rounded-full text-xs font-bold shadow-lg shadow-primary/20 hover:scale-[1.02] transition-transform">
+<span class="material-symbols-outlined text-sm" data-icon="auto_awesome" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<span>AI Assistant</span>
+</button>
+</div>
+</div>
+<!-- Library Context Pane (Right Sidebar - Asymmetric) -->
+<aside class="w-80 border-l border-slate-100 bg-surface/50 p-6 flex flex-col gap-8 hidden xl:flex">
+<section>
+<h3 class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-4">Library Context</h3>
+<div class="space-y-4">
+<div class="p-4 bg-white rounded-2xl shadow-[0px_8px_16px_rgba(25,28,30,0.04)] group cursor-pointer border border-transparent hover:border-primary/10 transition-all">
+<img class="w-full h-32 object-cover rounded-xl mb-3" data-alt="High-resolution clinical anatomical diagram of the human chest cavity and cardiac structures with clean blue annotations" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCdD0sphgSfOjQGkyK2jBxxV9SwDPJh3h3pyVptc_E4MRDfK13zbf6ZKy4IKJ1P0_uBviPEb_K0vm2jTiALj4JQimj1kleDW4uT4-SuQTQAUlUUA7mGgfqmhS-JXgURar8arDydtvrXhCnfdcKXvXcmACfmRYE37_vdGVwMa3AA0m3VWYthB7Wy-EM69SmJ1iD0weUKnx8cF0FEwvh0TjqZEmWTXyXcXlxqKyfOczFI8aEJ0GTzEaawVmYt8Bg5apqfAIFgL83VBWI"/>
+<h4 class="text-sm font-bold text-slate-900 leading-tight">Anatomy of the Mediastinum</h4>
+<p class="text-[10px] text-slate-500 mt-1 uppercase font-semibold">Interactive Model</p>
+</div>
+<div class="p-4 bg-white rounded-2xl shadow-[0px_8px_16px_rgba(25,28,30,0.04)] group cursor-pointer border border-transparent hover:border-primary/10 transition-all">
+<div class="flex items-start gap-3">
+<div class="w-10 h-10 rounded-lg bg-tertiary/10 flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined" data-icon="article">article</span>
+</div>
+<div class="flex-1">
+<h4 class="text-sm font-bold text-slate-900 leading-tight">ESC Guidelines: ACS Management 2024</h4>
+<p class="text-[10px] text-slate-500 mt-1">Read 12 mins • Clinical Guideline</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section>
+<h3 class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-4">Participants</h3>
+<div class="flex -space-x-2 overflow-hidden">
+<img alt="" class="inline-block h-8 w-8 rounded-full ring-2 ring-white" data-alt="Portrait of a medical specialist in white coat" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC1iXPiI4aqKtZN3XHD_peTfC7SYF9OOqAKd3OR6yEmW5WyiZ8hv_wMIKuxKyHXmiS-XNbtPXKC32M40kB_DN4J3aPDlussfLfnOmRZZBBC9B1VXYoFRDGOinF3OydkVlcaFZ60BOJyZMptjP1yTJkC9d6q_PUlts17LhBFWgIq_NOTsruI-ef46j67rob5TfGo47fWh2blC9PDx3QVIsl1N04Nb_ARDpL0ytQlKfrjBk1_1ICMfURV7irmLSEfmSgLgAI525VDx-E"/>
+<img alt="" class="inline-block h-8 w-8 rounded-full ring-2 ring-white" data-alt="Portrait of a young female medical researcher" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBXS0YWKzLVD-7XFR9FDagtn1homY3IzNCy3kuKEp2ionvieq32lhuNu97kCKEKWVB72L4b8sA6LXQNdgSrx034OFRdHoca9Ui0TZrPWRLtw6hMhT_n_y_9waF1wiemmYuu-yEs1db78rzUg7pqiikguYejZQm7VXseEiMghwJcXT1SEG4JtFCKRlV-v3GYJlasoqv2SYlK7jrzIBqFGycrtB0ME7JfJc9kJT0XboXVv-z-QKlM5fPsJwqryJlWTsGFCeBKsdeFKag"/>
+<img alt="" class="inline-block h-8 w-8 rounded-full ring-2 ring-white" data-alt="Portrait of a senior physician" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC1x7ewVt06yReRS-duPTgujID8M7k-khLtw8X-TTKTf11K3-rScs90_4wvDe5VxJ4zvH8DlVhg8ZhP72F2SYt3KR6RtsXNXA5LcK-97384j-UpC3gyFCF_G2Km7CeFsFxuIzow6vNl-Dom5iW-YGxNDl2I-cqiQuWew0L4IaqFRycebG5YUZ1AIQhM3mj3gPb182BT33GNR-5KQHhto25LrHNgZTRjaBoVh8ca-7iuKNJORdhLDE1o5rgIxX9fVn8f0xD1OmpbCNM"/>
+<div class="inline-flex items-center justify-center h-8 w-8 rounded-full bg-slate-100 ring-2 ring-white text-[10px] font-bold text-slate-500">+4</div>
+</div>
+<p class="text-[10px] text-slate-400 mt-3 italic">Shared with "Cardiology Study Group"</p>
+</section>
+</aside>
+</div>
+</main>
+</body></html>

@@ -5,8 +5,9 @@ import { AuthProvider } from "@/lib/auth-context";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "NexuS",
-  description: "Clinical reasoning practice for medical education with multiple AI agents.",
+  title: "The Clinical Atelier",
+  description:
+    "A premium medical education workspace for clinical reasoning practice, reflective notes, and simulated patient consultations.",
 };
 
 export default function RootLayout({
@@ -22,4 +23,3 @@ export default function RootLayout({
     </html>
   );
 }
-

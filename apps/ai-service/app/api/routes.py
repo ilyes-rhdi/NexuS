@@ -3,10 +3,13 @@ from __future__ import annotations
 from fastapi import APIRouter
 
 from app.models.schemas import (
+    AgentExecutionRequest,
+    AgentExecutionResponse,
     ChatRequest,
     ChatResponse,
     EvaluationRequest,
     EvaluationResponse,
+    ListAgentsResponse,
     PatientTurnRequest,
     PatientTurnResponse,
     SpeechToTextRequest,
@@ -16,21 +19,38 @@ from app.models.schemas import (
     TransformRequest,
     TransformResponse,
 )
+from app.runtime.service import AgentRuntime
+from app.services.agent_service import AgentService
 from app.services.chat_service import ChatService
 from app.services.simulation_service import SimulationService
 from app.services.transform_service import TransformService
 from app.services.voice_service import VoiceService
 
 
-def build_router(voice_service: VoiceService) -> APIRouter:
+def build_router(runtime: AgentRuntime) -> APIRouter:
     router = APIRouter()
-    chat_service = ChatService()
-    transform_service = TransformService()
-    simulation_service = SimulationService()
+    agent_service = AgentService(runtime)
+    chat_service = ChatService(runtime)
+    transform_service = TransformService(runtime)
+    simulation_service = SimulationService(runtime)
+    voice_service = VoiceService(runtime)
 
     @router.get("/healthz")
     def healthz() -> dict[str, str]:
         return {"status": "ok"}
+
+    @router.get("/ai/v1/agents", response_model=ListAgentsResponse)
+    def list_agents() -> ListAgentsResponse:
+        return agent_service.list_agents()
+
+    @router.post("/ai/v1/agents/execute", response_model=AgentExecutionResponse)
+    def execute_agent(request: AgentExecutionRequest) -> AgentExecutionResponse:
+        return agent_service.execute(request)
+
+    @router.post("/ai/v1/orchestrate", response_model=AgentExecutionResponse)
+    def orchestrate(request: AgentExecutionRequest) -> AgentExecutionResponse:
+        request.auto_route = True
+        return agent_service.execute(request)
 
     @router.post("/ai/v1/chat/respond", response_model=ChatResponse)
     def chat_respond(request: ChatRequest) -> ChatResponse:
@@ -73,4 +93,3 @@ def build_router(voice_service: VoiceService) -> APIRouter:
         return voice_service.text_to_speech(request)
 
     return router
-

@@ -2,7 +2,7 @@
 
 ## System context
 
-NexuS is split into three runtime components plus its data layer:
+The Clinical Atelier is split into three runtime components plus its data layer:
 
 - Next.js web frontend
 - Go application backend
@@ -24,6 +24,8 @@ Go API gateway / app backend
 FastAPI AI service
 ```
 
+Internal module paths still use `nexus` in a few places. That is an implementation detail, not the product name.
+
 ## Why this split
 
 - The Go service keeps app rules, persistence, auth, and browser-facing APIs in one place.
@@ -37,7 +39,7 @@ FastAPI AI service
 - Route rendering and UI state
 - Auth session handling through Go API cookies
 - Chat, library, notes, and simulation user interfaces
-- Browser audio capture and playback hooks
+- Browser audio capture and playback hooks for the local voice workflow used in MVP demos
 
 ### Go API
 
@@ -52,18 +54,41 @@ FastAPI AI service
 ### AI service
 
 - Agent selection and orchestration
+- Agent registry and runtime execution
 - Prompt templates and workflow assembly
 - Document transforms: summarize, rewrite, simplify, study notes
 - Simulation turn engine for the patient agent
 - Final evaluation by the coach agent
-- Voice adapter abstraction with mock implementations by default
+- Voice adapter abstraction for speech-to-text and text-to-speech
+- Provider adapters for:
+  - LLM
+  - STT
+  - TTS
+
+Default runtime behavior for local development:
+
+- LLM provider selection can be configured with `AI_PROVIDER`, `AI_API_KEY`, and optional `AI_MODEL`.
+- STT defaults to a local open-source adapter.
+- TTS defaults to a local open-source adapter.
+- Provider-specific base URLs and paths remain available as optional advanced overrides.
+
+## AI runtime layers
+
+Within `apps/ai-service`, the runtime is split into these internal layers:
+
+- `app/providers`: provider interfaces plus concrete adapters and fallback wiring
+- `app/runtime`: agent definitions, registry, routing logic, and session-aware execution
+- `app/services`: thin application-facing facades for chat, transforms, simulation, and voice
+- `app/api`: FastAPI routes that expose stable HTTP JSON contracts to the Go backend
+
+The current runtime is provider-agnostic at the application layer. Provider-specific request formatting is isolated inside the adapter layer.
 
 ## Streaming approach
 
 - Browser opens SSE connection to the Go API.
 - Go API starts an AI workflow request against FastAPI.
-- FastAPI returns streamed chunks or batched step output.
-- Go API relays chunks to the browser and persists the final assistant message.
+- FastAPI currently returns non-streaming JSON responses for the runtime layer.
+- Go API relays chat output to the browser as SSE events and persists the final assistant message.
 
 This keeps browser credentials and orchestration control in the main backend.
 
@@ -99,4 +124,3 @@ Redis is reserved for:
 - AI provider adapters should sit behind small interfaces.
 - Clinical cases should be data-driven rather than hard-coded in controller logic.
 - API contracts must be versionable and documented before adding new workflow types.
-

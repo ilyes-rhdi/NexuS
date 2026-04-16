@@ -1,8 +1,10 @@
-# NexuS
+# The Clinical Atelier
 
-NexuS is an MVP monorepo for a medical education platform centered on clinical reasoning practice with multiple AI agents. It lets a learner sign in, chat with study-oriented agents, browse demo learning resources, turn content into notes, and run virtual patient simulations with structured coaching feedback.
+The Clinical Atelier is an MVP monorepo for a medical education platform centered on clinical reasoning practice with multiple AI agents. It lets a learner sign in, chat with study-oriented agents, browse demo learning resources, turn content into notes, and run virtual patient simulations with structured coaching feedback.
 
 The product is educational only. It is not a diagnostic tool for real patient care.
+
+Some internal module, package, and infrastructure identifiers still use `nexus` to avoid unnecessary churn in the current MVP. User-facing branding should read as The Clinical Atelier.
 
 ## Core technical choices
 
@@ -14,7 +16,7 @@ The product is educational only. It is not a diagnostic tool for real patient ca
 - Redis: optional cache/pub-sub layer for streaming support, transient coordination, and future background workflows.
 - HTTP JSON contracts between Go and FastAPI: explicit, debuggable, easy to version, and simple to document.
 - SSE from Go to web: simpler MVP streaming story than browser WebSockets for one-way assistant responses.
-- Mock-first AI provider adapters: the MVP remains runnable locally without hard-coupling to a paid model provider, while preserving clean extension points.
+- Built-in AI provider adapters behind explicit contracts: the MVP runs locally with a simple provider setup while preserving clear extension points.
 
 ## MVP scope
 
@@ -27,7 +29,7 @@ The product is educational only. It is not a diagnostic tool for real patient ca
   - patient simulator agent
   - silent coach/evaluator agent
   - stored session history and evaluation
-- Voice workflow abstractions with stub adapters for speech-to-text and text-to-speech
+- Voice workflow abstractions with placeholder adapters for speech-to-text and text-to-speech
 
 ## Architecture summary
 
@@ -39,6 +41,27 @@ The product is educational only. It is not a diagnostic tool for real patient ca
 
 More detail lives in [docs/architecture.md](docs/architecture.md) and [docs/api-contracts.md](docs/api-contracts.md).
 
+## AI runtime
+
+The FastAPI service now uses a provider-backed multi-agent runtime:
+
+- First-class LLM provider adapters built into the repository (`openai`, `anthropic`, `groq`, `openrouter`, `ollama`, plus `mock` and `http`)
+  - Includes first-class Google Gemini Developer API support (`google` / `gemini`) with a free-tier-safe default model (`gemini-2.5-flash`)
+- Local default voice adapters (`local` STT and `local` TTS) using open-source Python tooling, plus `mock` and `http` fallbacks
+- An agent registry for:
+  - orchestrator
+  - clinical coach
+  - patient simulator
+  - librarian
+  - notes assistant
+- A routing layer that supports direct agent execution and automatic routing
+- Structured response models for chat, transforms, patient turns, coach evaluations, and voice results
+- Voice flows for:
+  - audio input -> transcription -> agent response
+  - text input -> agent response -> audio packaging
+
+Current AI runtime endpoints remain compatible with the existing Go backend while exposing richer structured metadata and new generic execution endpoints for future backend integration.
+
 ## Local development
 
 The target local setup is Docker Compose plus service-local dev commands.
@@ -47,6 +70,25 @@ The target local setup is Docker Compose plus service-local dev commands.
 2. Start dependencies or the whole stack with `make up`.
 3. Run `make seed` after the services are healthy.
 4. Sign in with the demo credentials from `.env.example`.
+
+Important AI runtime env vars:
+
+- Common setup:
+  - `AI_PROVIDER`: `google` (or `gemini`), `mock`, `openai`, `anthropic`, `groq`, `openrouter`, `ollama`, or `http`
+  - `AI_API_KEY` (required for cloud providers)
+  - `AI_MODEL` (optional)
+- Optional advanced overrides:
+  - `AI_LLM_PROVIDER`
+  - `AI_LLM_BASE_URL`
+  - `AI_LLM_API_KEY`
+  - `AI_LLM_MODEL`
+  - `AI_LLM_CHAT_PATH`
+- `AI_PROVIDER_FALLBACK`: `mock` or `error`
+- `AI_STT_PROVIDER`: defaults to `local` (can be `mock` or `http`)
+- `AI_STT_BASE_URL` (only needed when `AI_STT_PROVIDER=http`)
+- `AI_TTS_PROVIDER`: defaults to `local` (can be `mock` or `http`)
+- `AI_TTS_BASE_URL` (only needed when `AI_TTS_PROVIDER=http`)
+- `AI_TTS_DEFAULT_VOICE`
 
 Planned default ports:
 
@@ -60,22 +102,29 @@ Planned default ports:
 
 ```text
 /
-├─ AGENTS.md
-├─ README.md
-├─ .env.example
-├─ docker-compose.yml
-├─ Makefile
-├─ apps/
-│  ├─ web/
-│  ├─ api/
-│  └─ ai-service/
-├─ packages/
-│  ├─ shared-types/
-│  └─ shared-config/
-├─ docs/
-├─ infra/
-└─ scripts/
+|- AGENTS.md
+|- README.md
+|- .env.example
+|- docker-compose.yml
+|- Makefile
+|- apps/
+|  |- web/
+|  |- api/
+|  `- ai-service/
+|- packages/
+|  |- shared-types/
+|  `- shared-config/
+|- docs/
+|- infra/
+`- scripts/
 ```
+
+## Verification
+
+- `npm run lint`
+- `npm run build -w @nexus/web`
+- `go test ./...` from `apps/api`
+- `python -m pytest` from `apps/ai-service`
 
 ## Milestone plan
 
@@ -85,4 +134,3 @@ Planned default ports:
 4. Library and notes slice: demo resources, note CRUD, AI transforms, UI.
 5. Simulation slice: demo cases, patient turns, coach evaluation, UI.
 6. Voice and polish: provider abstractions, tests, observability, docs.
-

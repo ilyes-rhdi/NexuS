@@ -1,5 +1,7 @@
 # Product Scope
 
+The user-facing product name is The Clinical Atelier. Internal package and repository identifiers may still use `nexus` during the MVP.
+
 ## Included in the MVP
 
 - Demo auth
@@ -10,7 +12,7 @@
   - chest pain
   - abdominal pain
 - Stored transcripts and structured evaluation
-- Voice architecture with mock adapters
+- Voice architecture with provider adapters and placeholder fallback support
 
 ## Explicitly out of scope for the first pass
 
@@ -19,4 +21,3 @@
 - Complex RAG pipelines
 - Background job infrastructure beyond minimal scaffolding
 - Production deployment manifests
-

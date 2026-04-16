@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 
+import { RouteFallback } from "@/components/route-fallback";
 import { useAuth } from "@/lib/auth-context";
 
 export default function HomePage() {
@@ -11,10 +12,15 @@ export default function HomePage() {
 
   useEffect(() => {
     if (!loading) {
-      router.replace(user ? "/dashboard" : "/login");
+      router.replace(user ? "/dashboard" : "/landing");
     }
   }, [loading, router, user]);
 
-  return null;
+  return (
+    <RouteFallback
+      eyebrow="The Clinical Atelier"
+      title="Preparing your workspace"
+      description="We are checking your session and opening the right entry point for your learning workspace."
+    />
+  );
 }
-

@@ -1,18 +1,44 @@
 from __future__ import annotations
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
+from fastapi.responses import JSONResponse
 
 from app.api.routes import build_router
 from app.core.config import get_settings
-from app.services.voice_service import VoiceService
+from app.core.errors import AIServiceError
+from app.providers.factory import build_provider_bundle
+from app.runtime.service import build_agent_runtime
 
-settings = get_settings()
-voice_service = VoiceService(settings.stt_provider, settings.tts_provider)
 
-app = FastAPI(
-    title=f"{settings.app_name} AI Service",
-    version="0.1.0",
-    description="AI orchestration service for the NexuS medical education MVP.",
-)
-app.include_router(build_router(voice_service))
+def create_app() -> FastAPI:
+    settings = get_settings()
+    providers = build_provider_bundle(settings)
+    runtime = build_agent_runtime(settings, providers)
 
+    app = FastAPI(
+        title=f"{settings.app_name} AI Service",
+        version="0.2.0",
+        description=(
+            "Operational multi-agent runtime for The Clinical Atelier. The service owns provider-backed "
+            "agent orchestration, study transforms, simulation logic, and voice adapters."
+        ),
+    )
+
+    @app.exception_handler(AIServiceError)
+    def handle_ai_service_error(_: Request, exc: AIServiceError) -> JSONResponse:
+        return JSONResponse(
+            status_code=exc.status_code,
+            content={
+                "error": {
+                    "code": exc.code,
+                    "message": exc.message,
+                    "details": exc.details,
+                }
+            },
+        )
+
+    app.include_router(build_router(runtime))
+    return app
+
+
+app = create_app()

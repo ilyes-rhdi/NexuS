@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>The Clinical Atelier | Workspace</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-fixed": "#cbe7f5",
+                        "primary-container": "#004eea",
+                        "on-primary": "#ffffff",
+                        "surface-bright": "#f7f9fb",
+                        "tertiary": "#005245",
+                        "background": "#f7f9fb",
+                        "on-tertiary-fixed": "#00201a",
+                        "tertiary-fixed": "#68fadd",
+                        "inverse-primary": "#b6c4ff",
+                        "outline-variant": "#c2c6d4",
+                        "inverse-surface": "#2d3133",
+                        "on-secondary-fixed": "#021f29",
+                        "on-surface-variant": "#424752",
+                        "on-primary-container": "#d1d8ff",
+                        "on-primary-fixed": "#001550",
+                        "primary-fixed": "#dce1ff",
+                        "tertiary-container": "#006c5c",
+                        "inverse-on-surface": "#eff1f3",
+                        "surface-container": "#eceef0",
+                        "primary": "#003bb4",
+                        "error": "#ba1a1a",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-high": "#e6e8ea",
+                        "on-secondary-container": "#4e6874",
+                        "surface-variant": "#e0e3e5",
+                        "surface-dim": "#d8dadc",
+                        "error-container": "#ffdad6",
+                        "surface-container-highest": "#e0e3e5",
+                        "on-error-container": "#93000a",
+                        "primary-fixed-dim": "#b6c4ff",
+                        "on-tertiary-fixed-variant": "#005145",
+                        "on-tertiary-container": "#5ef1d5",
+                        "on-secondary": "#ffffff",
+                        "surface-container-low": "#f2f4f6",
+                        "tertiary-fixed-dim": "#44ddc1",
+                        "on-background": "#191c1e",
+                        "outline": "#727783",
+                        "on-secondary-fixed-variant": "#304a55",
+                        "on-error": "#ffffff",
+                        "surface": "#f7f9fb",
+                        "on-surface": "#191c1e",
+                        "secondary": "#48626e",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-fixed-variant": "#003ab2",
+                        "surface-tint": "#004ee8",
+                        "secondary-fixed-dim": "#afcbd8",
+                        "secondary-container": "#cbe7f5"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            text-transform: none;
+            letter-spacing: normal;
+            word-wrap: normal;
+            white-space: nowrap;
+            direction: ltr;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3 { font-family: 'Manrope', sans-serif; }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface antialiased overflow-hidden">
+<!-- SideNavBar Component -->
+<aside class="fixed left-0 top-0 h-full z-40 overflow-y-auto px-4 py-6 bg-slate-100 h-screen w-64 border-r-0 font-['Manrope'] text-sm font-medium">
+<div class="mb-8 px-2">
+<h1 class="text-lg font-bold tracking-tight text-slate-900">The Clinical Atelier</h1>
+<p class="text-[10px] uppercase tracking-widest text-slate-500 mt-1">Expert Workspace</p>
+</div>
+<nav class="space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 transition-all duration-200 ease-in-out bg-white text-blue-700 shadow-sm rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+                Dashboard
+            </a>
+<a class="flex items-center gap-3 px-3 py-2.5 transition-all duration-200 ease-in-out text-slate-600 hover:text-slate-900 hover:bg-slate-200/50" href="#">
+<span class="material-symbols-outlined" data-icon="forum">forum</span>
+                Chat
+            </a>
+<a class="flex items-center gap-3 px-3 py-2.5 transition-all duration-200 ease-in-out text-slate-600 hover:text-slate-900 hover:bg-slate-200/50" href="#">
+<span class="material-symbols-outlined" data-icon="menu_book">menu_book</span>
+                Library
+            </a>
+<a class="flex items-center gap-3 px-3 py-2.5 transition-all duration-200 ease-in-out text-slate-600 hover:text-slate-900 hover:bg-slate-200/50" href="#">
+<span class="material-symbols-outlined" data-icon="edit_note">edit_note</span>
+                Notes
+            </a>
+<a class="flex items-center gap-3 px-3 py-2.5 transition-all duration-200 ease-in-out text-slate-600 hover:text-slate-900 hover:bg-slate-200/50" href="#">
+<span class="material-symbols-outlined" data-icon="model_training">model_training</span>
+                Simulations
+            </a>
+</nav>
+<div class="mt-auto pt-10 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 hover:text-slate-900" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+                Settings
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 hover:text-slate-900" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+                Support
+            </a>
+<div class="mt-6 px-3 flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-slate-300 overflow-hidden">
+<img alt="Medical Practitioner Profile" data-alt="professional portrait of a medical doctor in white coat with stethoscope, soft studio lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB1putdaF2VqH3w5FP6ZRHB4bAWm6b-iHq6GJhtyqrtONSL8uVy_2NmwN7LBQiw7tML9EOmmxaEWbkP-SNKwAusFZLoy3QDhQGLQoqXc-tRk6DkUq3BNpYtyh_lLqyWzx2sjozLq6amgyqGbz7PgmIRaXCkt3IDKJ1XgrG9x0RR23B7S1qOHINFkO6XMdQTxD1YH8AHojPUGHt1qvYmStgvAI6jZ9lflWf9diBrDahvuJbC1z507iGai30CD39bwsC1r-uWE1VZ_2s"/>
+</div>
+<div class="flex flex-col">
+<span class="text-xs font-bold text-slate-900">Dr. Smith</span>
+<span class="text-[10px] text-slate-500">Chief Resident</span>
+</div>
+</div>
+</div>
+</aside>
+<!-- TopAppBar Component -->
+<header class="flex items-center justify-between px-8 w-full ml-64 max-w-[calc(100%-16rem)] w-full h-16 sticky top-0 z-30 bg-white/80 backdrop-blur-md border-b border-slate-100">
+<div class="flex items-center gap-4 flex-1">
+<div class="relative w-full max-w-md">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm" data-icon="search">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface-container-low rounded-full text-sm border-none focus:ring-2 focus:ring-blue-500/20 transition-all" placeholder="Search case files, medications, or notes..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-slate-500 hover:bg-slate-50 rounded-full">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 text-slate-500 hover:bg-slate-50 rounded-full">
+<span class="material-symbols-outlined" data-icon="history_edu">history_edu</span>
+</button>
+<div class="h-8 w-[1px] bg-slate-100 mx-2"></div>
+<div class="flex items-center gap-2">
+<span class="text-xs font-semibold text-primary">Live Reasoning Mode</span>
+<span class="w-2 h-2 rounded-full bg-tertiary animate-pulse"></span>
+</div>
+</div>
+</header>
+<!-- Main Workspace -->
+<main class="ml-64 h-[calc(100vh-64px)] flex overflow-hidden">
+<!-- Chat Interface Section -->
+<section class="flex-1 flex flex-col relative bg-surface">
+<!-- Chat Stream -->
+<div class="flex-1 overflow-y-auto p-8 space-y-8 scroll-smooth">
+<!-- User Message -->
+<div class="flex justify-end">
+<div class="max-w-xl bg-primary text-on-primary p-4 rounded-xl rounded-tr-none shadow-sm">
+<p class="text-sm leading-relaxed">Analyze the case of a 54-year-old male presenting with acute substernal chest pain, radiating to the left jaw. Patient has a history of Type 2 Diabetes and Hypertension.</p>
+<span class="text-[10px] opacity-70 mt-2 block font-label">14:20 PM • User</span>
+</div>
+</div>
+<!-- Diagnostic Assistant (Agent 1) -->
+<div class="flex gap-4">
+<div class="w-10 h-10 rounded-full bg-primary-fixed-dim flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary" data-icon="clinical_notes">clinical_notes</span>
+</div>
+<div class="max-w-2xl">
+<div class="flex items-center gap-2 mb-2">
+<span class="text-xs font-bold font-headline text-on-surface">Diagnostic Assistant</span>
+<span class="text-[10px] px-1.5 py-0.5 bg-primary-fixed text-primary rounded-full font-bold">REASONING</span>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl rounded-tl-none shadow-sm border border-slate-100/50">
+<p class="text-sm text-on-surface leading-relaxed mb-4">The presentation is highly suggestive of **Acute Coronary Syndrome (ACS)**. Given the risk factors (Diabetes, Hypertension) and classic symptoms, we must prioritize:</p>
+<ul class="space-y-2 mb-4">
+<li class="flex items-start gap-2 text-sm">
+<span class="material-symbols-outlined text-primary text-sm mt-0.5" data-icon="check_circle">check_circle</span>
+<span>Immediate 12-lead ECG to differentiate between STEMI and NSTEMI.</span>
+</li>
+<li class="flex items-start gap-2 text-sm">
+<span class="material-symbols-outlined text-primary text-sm mt-0.5" data-icon="check_circle">check_circle</span>
+<span>Serial cardiac biomarkers (Troponin I/T) levels.</span>
+</li>
+</ul>
+<div class="p-3 bg-error-container/30 rounded-lg border border-error-container">
+<p class="text-xs text-on-error-container font-medium">Differential: Aortic dissection should be considered if pain quality is described as 'tearing' or radiates to the back.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Pharmacology Expert (Agent 2) -->
+<div class="flex gap-4">
+<div class="w-10 h-10 rounded-full bg-tertiary-fixed-dim flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-tertiary" data-icon="medication">medication</span>
+</div>
+<div class="max-w-2xl">
+<div class="flex items-center gap-2 mb-2">
+<span class="text-xs font-bold font-headline text-on-surface">Pharmacology Expert</span>
+<span class="text-[10px] px-1.5 py-0.5 bg-tertiary-fixed text-tertiary rounded-full font-bold">DRUG PROTOCOL</span>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl rounded-tl-none shadow-sm border border-slate-100/50">
+<p class="text-sm text-on-surface leading-relaxed mb-4">While diagnostic confirmation is underway, protocol dictates immediate pharmacological intervention for suspected ACS:</p>
+<div class="grid grid-cols-2 gap-3 mb-4">
+<div class="p-3 bg-secondary-container rounded-lg">
+<span class="text-[10px] font-bold text-on-secondary-container block mb-1">ASPIRIN</span>
+<span class="text-sm font-semibold">324mg (Chewable)</span>
+</div>
+<div class="p-3 bg-secondary-container rounded-lg">
+<span class="text-[10px] font-bold text-on-secondary-container block mb-1">NITROGLYCERIN</span>
+<span class="text-sm font-semibold">0.4mg SL q5min</span>
+</div>
+</div>
+<p class="text-xs text-on-surface-variant italic">Note: Ensure SBP &gt; 90mmHg before administering Nitrates. Exercise caution with P2Y12 inhibitors until coronary anatomy is defined via angiography.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Input Area -->
+<div class="p-6 glass-panel border-t border-slate-100/50">
+<div class="max-w-4xl mx-auto flex items-center gap-4 bg-surface-container-low rounded-2xl p-2 pl-4 border border-outline-variant/20">
+<button class="text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="attach_file">attach_file</span>
+</button>
+<textarea class="flex-1 bg-transparent border-none focus:ring-0 text-sm resize-none py-2" placeholder="Type your observation or clinical query..." rows="1"></textarea>
+<div class="flex items-center gap-2">
+<button class="px-4 py-2 bg-primary text-on-primary rounded-xl text-sm font-bold flex items-center gap-2 hover:bg-primary-container transition-all">
+<span>Execute Reasoning</span>
+<span class="material-symbols-outlined text-sm" data-icon="auto_awesome">auto_awesome</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Right Side Panel: Case Context -->
+<aside class="w-80 bg-surface-container-high h-full overflow-y-auto flex flex-col">
+<div class="p-6 border-b border-slate-200">
+<h2 class="text-sm font-extrabold uppercase tracking-widest text-slate-900 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="analytics">analytics</span>
+                    Case Context
+                </h2>
+</div>
+<div class="p-6 space-y-8">
+<!-- Patient Info -->
+<div class="space-y-4">
+<div class="flex items-center justify-between">
+<span class="text-[11px] font-bold text-slate-500 uppercase">Patient ID</span>
+<span class="text-xs font-mono font-medium text-slate-900">#PX-9928-BA</span>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-surface-container-lowest p-3 rounded-lg">
+<span class="text-[10px] text-slate-500 block">Age/Sex</span>
+<span class="text-sm font-bold">54M</span>
+</div>
+<div class="bg-surface-container-lowest p-3 rounded-lg">
+<span class="text-[10px] text-slate-500 block">Weight</span>
+<span class="text-sm font-bold">88.5 kg</span>
+</div>
+</div>
+</div>
+<!-- Vital Signs Bento -->
+<div class="space-y-4">
+<h3 class="text-xs font-bold text-slate-900">Current Vitals</h3>
+<div class="grid grid-cols-2 gap-2">
+<div class="bg-white p-3 rounded-xl shadow-sm">
+<div class="flex items-center justify-between mb-1">
+<span class="material-symbols-outlined text-error text-lg" data-icon="favorite">favorite</span>
+<span class="text-[10px] text-error font-bold">+12%</span>
+</div>
+<span class="text-lg font-extrabold block">112</span>
+<span class="text-[10px] text-slate-500">BPM (Tachy)</span>
+</div>
+<div class="bg-white p-3 rounded-xl shadow-sm border-l-4 border-primary">
+<div class="flex items-center justify-between mb-1">
+<span class="material-symbols-outlined text-primary text-lg" data-icon="compress">compress</span>
+</div>
+<span class="text-lg font-extrabold block">142/94</span>
+<span class="text-[10px] text-slate-500">BP (mmHg)</span>
+</div>
+<div class="bg-white p-3 rounded-xl shadow-sm col-span-2">
+<div class="flex items-center justify-between mb-1">
+<span class="material-symbols-outlined text-tertiary text-lg" data-icon="air">air</span>
+<span class="text-sm font-bold text-tertiary">96%</span>
+</div>
+<div class="w-full bg-slate-100 h-1 rounded-full overflow-hidden">
+<div class="bg-tertiary h-full w-[96%]"></div>
+</div>
+<span class="text-[10px] text-slate-500 mt-2 block">Oxygen Saturation</span>
+</div>
+</div>
+</div>
+<!-- History -->
+<div class="space-y-3">
+<h3 class="text-xs font-bold text-slate-900">Clinical History</h3>
+<div class="space-y-2">
+<div class="bg-surface-container-low p-2 rounded-lg border border-slate-200">
+<span class="text-[10px] text-primary font-bold uppercase block">Chronic</span>
+<p class="text-[11px] font-medium">Type 2 Diabetes Mellitus (HbA1c: 8.2%)</p>
+</div>
+<div class="bg-surface-container-low p-2 rounded-lg border border-slate-200">
+<span class="text-[10px] text-primary font-bold uppercase block">Cardiovascular</span>
+<p class="text-[11px] font-medium">Stage 2 Essential Hypertension</p>
+</div>
+<div class="bg-surface-container-low p-2 rounded-lg border border-slate-200">
+<span class="text-[10px] text-primary font-bold uppercase block">Social</span>
+<p class="text-[11px] font-medium">Smoker (15 pack-years), currently active.</p>
+</div>
+</div>
+</div>
+<!-- Laboratory Preview -->
+<div class="space-y-3">
+<div class="flex items-center justify-between">
+<h3 class="text-xs font-bold text-slate-900">Lab Results</h3>
+<span class="text-[10px] font-bold text-primary cursor-pointer hover:underline">VIEW ALL</span>
+</div>
+<div class="rounded-xl overflow-hidden shadow-sm">
+<img class="w-full h-24 object-cover" data-alt="microscopic slide view of blood smear with medical laboratory equipment in soft focus clinical setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDODy7weFH1OMnhThevT8cGFUfgDO1jm3MnpV-0DxC0UWMHKQxrhAi9kpKmHiRI_7D2GrejpFz5NF8U-SnKBK0qMbter83EzqY1BDbOQhIUsWBAXNmHTMpmcK3uz955Jot8RAyRIgeDdw3UtW224G2p5taOc24gLak6k-U9wb1xE9FO2strO--GXKzgyj2OXpvkX_ZCtgnBsU_2lMvWqhiVqdPxok9UQYzhq6Hr3WbzjKYqFtTLgtYzfQtgzpa8SdSZrIEvULdsjTI"/>
+<div class="p-3 bg-white text-xs">
+<div class="flex justify-between border-b border-slate-50 pb-1 mb-1">
+<span>Glucose (Random)</span>
+<span class="font-bold text-error">188 mg/dL</span>
+</div>
+<div class="flex justify-between">
+<span>Creatinine</span>
+<span class="font-bold">1.1 mg/dL</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</aside>
+</main>
+</body></html>

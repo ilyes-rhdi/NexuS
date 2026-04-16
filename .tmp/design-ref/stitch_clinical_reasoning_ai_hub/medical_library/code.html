@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3, .font-headline { font-family: 'Manrope', sans-serif; }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-fixed": "#cbe7f5",
+                        "primary-container": "#004eea",
+                        "on-primary": "#ffffff",
+                        "surface-bright": "#f7f9fb",
+                        "tertiary": "#005245",
+                        "background": "#f7f9fb",
+                        "on-tertiary-fixed": "#00201a",
+                        "tertiary-fixed": "#68fadd",
+                        "inverse-primary": "#b6c4ff",
+                        "outline-variant": "#c2c6d4",
+                        "inverse-surface": "#2d3133",
+                        "on-secondary-fixed": "#021f29",
+                        "on-surface-variant": "#424752",
+                        "on-primary-container": "#d1d8ff",
+                        "on-primary-fixed": "#001550",
+                        "primary-fixed": "#dce1ff",
+                        "tertiary-container": "#006c5c",
+                        "inverse-on-surface": "#eff1f3",
+                        "surface-container": "#eceef0",
+                        "primary": "#003bb4",
+                        "error": "#ba1a1a",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-high": "#e6e8ea",
+                        "on-secondary-container": "#4e6874",
+                        "surface-variant": "#e0e3e5",
+                        "surface-dim": "#d8dadc",
+                        "error-container": "#ffdad6",
+                        "surface-container-highest": "#e0e3e5",
+                        "on-error-container": "#93000a",
+                        "primary-fixed-dim": "#b6c4ff",
+                        "on-tertiary-fixed-variant": "#005145",
+                        "on-tertiary-container": "#5ef1d5",
+                        "on-secondary": "#ffffff",
+                        "surface-container-low": "#f2f4f6",
+                        "tertiary-fixed-dim": "#44ddc1",
+                        "on-background": "#191c1e",
+                        "outline": "#727783",
+                        "on-secondary-fixed-variant": "#304a55",
+                        "on-error": "#ffffff",
+                        "surface": "#f7f9fb",
+                        "on-surface": "#191c1e",
+                        "secondary": "#48626e",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-fixed-variant": "#003ab2",
+                        "surface-tint": "#004ee8",
+                        "secondary-fixed-dim": "#afcbd8",
+                        "secondary-container": "#cbe7f5"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-surface text-on-surface flex min-h-screen">
+<!-- SideNavBar from JSON -->
+<aside class="fixed left-0 top-0 h-full z-40 overflow-y-auto px-4 py-6 bg-slate-100 dark:bg-slate-900 h-screen w-64 border-r-0 font-['Manrope'] text-sm font-medium">
+<div class="mb-10 px-2 flex items-center gap-3">
+<div class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-lg">clinical_notes</span>
+</div>
+<span class="text-lg font-bold tracking-tight text-slate-900 dark:text-slate-100">The Clinical Atelier</span>
+</div>
+<nav class="space-y-1">
+<!-- Library is active -->
+<a class="flex items-center gap-3 px-3 py-2.5 transition-all duration-200 ease-in-out text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-slate-200/50 dark:hover:bg-slate-800/50" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 transition-all duration-200 ease-in-out text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-slate-200/50 dark:hover:bg-slate-800/50" href="#">
+<span class="material-symbols-outlined" data-icon="forum">forum</span>
+<span>Chat</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 transition-all duration-200 ease-in-out bg-white dark:bg-slate-800 text-blue-700 dark:text-blue-400 shadow-sm rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="menu_book">menu_book</span>
+<span>Library</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 transition-all duration-200 ease-in-out text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-slate-200/50 dark:hover:bg-slate-800/50" href="#">
+<span class="material-symbols-outlined" data-icon="edit_note">edit_note</span>
+<span>Notes</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 transition-all duration-200 ease-in-out text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-slate-200/50 dark:hover:bg-slate-800/50" href="#">
+<span class="material-symbols-outlined" data-icon="model_training">model_training</span>
+<span>Simulations</span>
+</a>
+</nav>
+<div class="mt-auto pt-10 border-t border-slate-200/50 dark:border-slate-800/50">
+<a class="flex items-center gap-3 px-3 py-2.5 transition-all duration-200 ease-in-out text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-slate-200/50 dark:hover:bg-slate-800/50" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span>Settings</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 transition-all duration-200 ease-in-out text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-slate-200/50 dark:hover:bg-slate-800/50" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span>Support</span>
+</a>
+</div>
+</aside>
+<!-- Main Workspace -->
+<main class="ml-64 flex-1 flex flex-col min-h-screen">
+<!-- TopNavBar from JSON -->
+<header class="w-full h-16 sticky top-0 z-30 bg-white/80 dark:bg-slate-950/80 backdrop-blur-md border-b border-slate-100 dark:border-slate-800 flex items-center justify-between px-8">
+<div class="flex items-center gap-4 flex-1">
+<div class="relative w-full max-w-md focus-within:ring-2 focus-within:ring-blue-500/20 rounded-lg transition-all">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-lg">search</span>
+<input class="w-full bg-slate-50 border-none rounded-lg py-2 pl-10 pr-4 text-sm font-['Inter'] placeholder-slate-400 focus:ring-0" placeholder="Search curated medical research..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-4">
+<button class="text-slate-500 hover:text-blue-700 transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="text-slate-500 hover:text-blue-700 transition-colors">
+<span class="material-symbols-outlined">history_edu</span>
+</button>
+</div>
+<div class="h-8 w-[1px] bg-slate-200"></div>
+<div class="flex items-center gap-3">
+<span class="text-xs font-semibold text-slate-700">Dr. Smith</span>
+<img alt="Dr. Smith" class="w-8 h-8 rounded-full object-cover" data-alt="Professional portrait of a male doctor in a white clinical coat, soft office lighting, modern healthcare setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB5BnCGl6jbk5NdkaMyAk-ljvnxUTqNbHcmnlYF0A3qN-TLAYm1iDTbkENNXiC43lubbvBTjJMqDxZ2cLaddUziIq7d1BIyFm6zDWByJk1MfVqi7Rx3rWi60B6GR57cy72P3MxwzZ-jY8qLT9Zqpyg-T_OXmDAFGd7NVEXSuMIQ-vLxfszAsm-14dlLPV7UeIm-UjddgduGdGBjM6FqCsrPhTet4duUFq-3IGKrFHhe5gkFpFp1nnYZeQEPUGxw4mnNH5tChYnBS9k"/>
+</div>
+</div>
+</header>
+<!-- Library Content -->
+<section class="p-8 max-w-7xl mx-auto w-full">
+<div class="mb-12">
+<div class="flex items-end justify-between mb-8">
+<div>
+<h1 class="text-4xl font-headline font-extrabold tracking-tight text-on-surface mb-2">Medical Library</h1>
+<p class="text-on-surface-variant max-w-lg">Access the latest breakthroughs and smart peer-reviewed summaries tailored for clinical precision.</p>
+</div>
+<div class="flex gap-2 p-1 bg-surface-container-low rounded-xl">
+<button class="px-4 py-2 text-xs font-medium bg-surface-container-lowest shadow-sm rounded-lg text-primary">All Resources</button>
+<button class="px-4 py-2 text-xs font-medium text-on-surface-variant hover:text-on-surface transition-colors">Journals</button>
+<button class="px-4 py-2 text-xs font-medium text-on-surface-variant hover:text-on-surface transition-colors">Case Studies</button>
+</div>
+</div>
+<!-- Specialties Filter -->
+<div class="flex flex-wrap gap-3 overflow-x-auto pb-2 no-scrollbar">
+<button class="flex items-center gap-2 px-5 py-2.5 bg-primary text-on-primary rounded-full text-xs font-semibold">
+<span class="material-symbols-outlined text-sm">auto_awesome</span>
+                        Recommended
+                    </button>
+<button class="flex items-center gap-2 px-5 py-2.5 bg-surface-container-lowest text-on-surface-variant rounded-full text-xs font-medium hover:bg-primary-container hover:text-on-primary transition-all">
+<span class="material-symbols-outlined text-sm">favorite</span>
+                        Cardiology
+                    </button>
+<button class="flex items-center gap-2 px-5 py-2.5 bg-surface-container-lowest text-on-surface-variant rounded-full text-xs font-medium hover:bg-primary-container hover:text-on-primary transition-all">
+<span class="material-symbols-outlined text-sm">psychology</span>
+                        Neurology
+                    </button>
+<button class="flex items-center gap-2 px-5 py-2.5 bg-surface-container-lowest text-on-surface-variant rounded-full text-xs font-medium hover:bg-primary-container hover:text-on-primary transition-all">
+<span class="material-symbols-outlined text-sm">microbiology</span>
+                        Oncology
+                    </button>
+<button class="flex items-center gap-2 px-5 py-2.5 bg-surface-container-lowest text-on-surface-variant rounded-full text-xs font-medium hover:bg-primary-container hover:text-on-primary transition-all">
+<span class="material-symbols-outlined text-sm">child_care</span>
+                        Pediatrics
+                    </button>
+<button class="flex items-center gap-2 px-5 py-2.5 bg-surface-container-lowest text-on-surface-variant rounded-full text-xs font-medium hover:bg-primary-container hover:text-on-primary transition-all">
+<span class="material-symbols-outlined text-sm">skeleton</span>
+                        Orthopedics
+                    </button>
+</div>
+</div>
+<!-- Library Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+<!-- Card 1 -->
+<div class="group bg-surface-container-lowest rounded-xl shadow-[0px_12px_32px_rgba(25,28,30,0.04)] hover:shadow-[0px_20px_48px_rgba(25,28,30,0.08)] transition-all duration-300 flex flex-col overflow-hidden">
+<div class="relative h-48 w-full overflow-hidden">
+<img alt="Brain Scan Visualization" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Abstract cinematic 3D visualization of neural pathways in the human brain, glowing neon blue lines on dark background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAES-hNWZM7ugEzWk3rKWXY7CXIJcIH_JMYZ-XpNBlmyg3Dd0X8zu5CnD7jEZrwYuuDA8uc0OeJDGIHxsCDG-1dxsyGANCLqyYOkp2_rOzxs_oocFNsjMFWrgIi7tVUjLdrg3NwxFARK_Eop1CSYdoYQzG3V_jxF5eciGx6vwShbcv4RBZR5kvBcPxVVYpzbiFZ7yurDGwN09hUJow7fX1FYykWGaxWsjW0i_wW62RULc-xOgiu-Xyrjp2B9y4AJRzQUJqmY_62CSw"/>
+<div class="absolute top-4 left-4">
+<span class="bg-blue-600/90 backdrop-blur-md text-white text-[10px] font-bold px-2 py-1 rounded tracking-widest uppercase">Neurology</span>
+</div>
+</div>
+<div class="p-6 flex-1 flex flex-col">
+<div class="flex items-center justify-between mb-3">
+<span class="text-label text-[10px] uppercase tracking-wider text-slate-400 font-semibold">NEJM • April 2024</span>
+<span class="flex items-center gap-1 text-[10px] text-tertiary font-bold">
+<span class="material-symbols-outlined text-[12px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+                                Peer Reviewed
+                            </span>
+</div>
+<h3 class="text-xl font-headline font-bold text-on-surface leading-tight mb-3">Synaptic Plasticity in Early-Onset Neurodegeneration</h3>
+<p class="text-sm text-on-surface-variant line-clamp-3 mb-6">A comprehensive meta-analysis evaluating the role of mitochondrial dysfunction in synaptic pruning across early stage cognitive decline patients...</p>
+<div class="mt-auto flex items-center justify-between pt-4 border-t border-slate-50">
+<button class="text-xs font-semibold text-primary hover:text-primary-container transition-colors flex items-center gap-1">
+                                Read Full Paper
+                                <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+<button class="flex items-center gap-2 px-4 py-2 bg-primary-container text-on-primary-container rounded-lg text-xs font-bold hover:brightness-105 transition-all">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">brightness_auto</span>
+                                Generate Note
+                            </button>
+</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="group bg-surface-container-lowest rounded-xl shadow-[0px_12px_32px_rgba(25,28,30,0.04)] hover:shadow-[0px_20px_48px_rgba(25,28,30,0.08)] transition-all duration-300 flex flex-col overflow-hidden">
+<div class="relative h-48 w-full overflow-hidden">
+<img alt="Heart Anatomy Model" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Stylized glass-like anatomical heart sculpture with subtle red and blue glowing vessels, medical art style" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBVv3WEOSbY74tZcIj9mz2BiWsFGeWsijldXHr-w406hb0ELGUB0Ijp2I_2cF3qDtprsSrUDwCOrME4mOEaUGSaT8KEEMQeP_1frrylkZBIvA8t7geMOrn-IzTi_gUhX9cOIn_IhInQn_IbPt6BjFJUbRKpzTujzTsKBfPcZEXxShBk7wHp66rmMmWXe-hiokYI85i8FtWQjaA9d7zxDghLwL3xtC6VZCpE3KDxl2S8Eve_TeDehxenPNlp91TbY2QyJ-ou9lW28w8"/>
+<div class="absolute top-4 left-4">
+<span class="bg-red-600/90 backdrop-blur-md text-white text-[10px] font-bold px-2 py-1 rounded tracking-widest uppercase">Cardiology</span>
+</div>
+</div>
+<div class="p-6 flex-1 flex flex-col">
+<div class="flex items-center justify-between mb-3">
+<span class="text-label text-[10px] uppercase tracking-wider text-slate-400 font-semibold">The Lancet • May 2024</span>
+<span class="flex items-center gap-1 text-[10px] text-tertiary font-bold">
+<span class="material-symbols-outlined text-[12px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+                                Peer Reviewed
+                            </span>
+</div>
+<h3 class="text-xl font-headline font-bold text-on-surface leading-tight mb-3">Novel Transcatheter Approaches for Mitral Valve Repair</h3>
+<p class="text-sm text-on-surface-variant line-clamp-3 mb-6">Recent longitudinal data from the CLEAR-HEART trial suggests a 30% improvement in patient outcome metrics when utilizing hybrid surgical robotics...</p>
+<div class="mt-auto flex items-center justify-between pt-4 border-t border-slate-50">
+<button class="text-xs font-semibold text-primary hover:text-primary-container transition-colors flex items-center gap-1">
+                                Read Full Paper
+                                <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+<button class="flex items-center gap-2 px-4 py-2 bg-primary-container text-on-primary-container rounded-lg text-xs font-bold hover:brightness-105 transition-all">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">brightness_auto</span>
+                                Generate Note
+                            </button>
+</div>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="group bg-surface-container-lowest rounded-xl shadow-[0px_12px_32px_rgba(25,28,30,0.04)] hover:shadow-[0px_20px_48px_rgba(25,28,30,0.08)] transition-all duration-300 flex flex-col overflow-hidden">
+<div class="relative h-48 w-full overflow-hidden">
+<img alt="Laboratory Microscope" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Microscopic view of cellular structures with soft lavender and emerald green staining, scientific photography" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD-wNF9gUvnHjyDlquDpP9f5rtmXZC3_Kiw5UtSUkCETBUDrXUysYs4Axsir49LXZ3UN1VE3or7e15iDnKW0VxtiYwvi5qvYREPy7ZWOp3IvHwQ7HbsiWtThkDJzIitXyO3x684-PMiVtYzwjI0EiS2aHKCMt8a6pHhxJkoePpb3_tF4T7aSTfBLXv3OyL23sCvM6VUj9hWpG4SA2PJUP5ijkK26Jsyk9HxUmJc60vhyRkiQeDarqLTtbSYjZCnaZy-NaeDOvI5a5o"/>
+<div class="absolute top-4 left-4">
+<span class="bg-emerald-600/90 backdrop-blur-md text-white text-[10px] font-bold px-2 py-1 rounded tracking-widest uppercase">Oncology</span>
+</div>
+</div>
+<div class="p-6 flex-1 flex flex-col">
+<div class="flex items-center justify-between mb-3">
+<span class="text-label text-[10px] uppercase tracking-wider text-slate-400 font-semibold">JAMA • March 2024</span>
+<span class="flex items-center gap-1 text-[10px] text-tertiary font-bold">
+<span class="material-symbols-outlined text-[12px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+                                Peer Reviewed
+                            </span>
+</div>
+<h3 class="text-xl font-headline font-bold text-on-surface leading-tight mb-3">Immunotherapy Resistance: Genomic Profiling Patterns</h3>
+<p class="text-sm text-on-surface-variant line-clamp-3 mb-6">Investigating the emergence of checkpoint inhibitor resistance in non-small cell lung carcinoma via high-throughput single-cell RNA sequencing...</p>
+<div class="mt-auto flex items-center justify-between pt-4 border-t border-slate-50">
+<button class="text-xs font-semibold text-primary hover:text-primary-container transition-colors flex items-center gap-1">
+                                Read Full Paper
+                                <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+<button class="flex items-center gap-2 px-4 py-2 bg-primary-container text-on-primary-container rounded-lg text-xs font-bold hover:brightness-105 transition-all">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">brightness_auto</span>
+                                Generate Note
+                            </button>
+</div>
+</div>
+</div>
+<!-- Featured Bento Item (Spans 2 columns) -->
+<div class="md:col-span-2 group relative overflow-hidden rounded-xl bg-primary shadow-xl p-8 flex flex-col md:flex-row items-center gap-8">
+<div class="relative z-10 flex-1 text-on-primary">
+<div class="inline-flex items-center gap-2 px-3 py-1 bg-white/20 backdrop-blur-md rounded-full mb-6">
+<span class="w-2 h-2 rounded-full bg-white animate-pulse"></span>
+<span class="text-[10px] font-bold uppercase tracking-widest">New: Smart Collections</span>
+</div>
+<h2 class="text-3xl font-headline font-extrabold mb-4 leading-tight">Automated Specialty Digests</h2>
+<p class="text-primary-fixed leading-relaxed mb-8">Connect your institution credentials to unlock personalized AI digests that filter through 5,000+ weekly publications to bring you exactly what matters for your practice.</p>
+<div class="flex gap-4">
+<button class="px-6 py-3 bg-white text-primary font-bold rounded-lg text-sm hover:bg-slate-100 transition-colors">Configure Sources</button>
+<button class="px-6 py-3 border border-white/30 text-white font-bold rounded-lg text-sm hover:bg-white/10 transition-colors">View Samples</button>
+</div>
+</div>
+<div class="relative w-full md:w-1/3 aspect-square">
+<div class="absolute inset-0 bg-gradient-to-tr from-primary to-transparent opacity-50 z-0"></div>
+<img alt="Digital Healthcare Interface" class="w-full h-full object-cover rounded-xl shadow-2xl relative z-10 border border-white/20" data-alt="Close up of a high-tech medical tablet interface displaying complex data visualizations and molecular structures, professional lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCBzWilFwzBABx28DTUevJqrIlt88UI72NyNU4kEDPy6PYbGV5z5G50jIObviDm4flAUKIKuAwMf1JPeX8Xgmtc8KdH7IQdWgztb0-ivfVF3enMjsZ99JfzBKP6DkRE56wGWqb9lSHVlm3BwR_0lG4Ii2myJcAQVSeqOE1sUiqlUnGpYVol90iLP7LtMyYZrZkUCFh8Etq46GZAavfBbrazR-TXf75CHV9JO1SZca1QAeUV2nnD6Ylzii3E42xstmcX7KbGGHUUMPA"/>
+</div>
+</div>
+<!-- Secondary Small Card -->
+<div class="bg-secondary-container p-8 rounded-xl flex flex-col">
+<div class="w-12 h-12 bg-white rounded-full flex items-center justify-center mb-6 shadow-sm">
+<span class="material-symbols-outlined text-secondary-container text-on-secondary-container" style="font-variation-settings: 'FILL' 1;">bookmark</span>
+</div>
+<h4 class="text-lg font-headline font-bold text-on-secondary-container mb-2">Saved for Later</h4>
+<p class="text-sm text-on-secondary-container/80 mb-6 flex-1">You have 12 research papers waiting for review. Use AI Summarizer to clear your backlog.</p>
+<button class="w-full py-3 bg-white/40 hover:bg-white/60 text-on-secondary-container text-xs font-bold rounded-lg transition-colors">
+                        Open Reading List
+                    </button>
+</div>
+</div>
+</section>
+<!-- Contextual FAB (Hidden as per instructions on details/transactional screens but this is a dashboard) -->
+<button class="fixed bottom-8 right-8 w-14 h-14 bg-primary text-on-primary rounded-full shadow-2xl flex items-center justify-center hover:scale-110 transition-transform group">
+<span class="material-symbols-outlined">add_box</span>
+<span class="absolute right-16 bg-on-surface text-surface text-xs px-3 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">Upload Publication</span>
+</button>
+</main>
+</body></html>

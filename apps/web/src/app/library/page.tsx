@@ -1,20 +1,19 @@
+import { StatePanel } from "@/components/state-panel";
 import { WorkspaceShell } from "@/components/workspace-shell";
 
-export default function LibraryPage() {
+export default function Page() {
   return (
     <WorkspaceShell
       title="Library"
-      description="Browse resources and convert them into concise learning assets."
+      description="Browse curated study resources and convert them into concise learning assets and note-ready summaries."
     >
-      <section className="panel">
-        <p className="eyebrow">Next slice</p>
-        <h3>Document browsing and AI transforms land here.</h3>
-        <p>
-          This route will soon show demo resources, quick summaries, and note-generation actions
-          backed by the AI service.
-        </p>
-      </section>
+      <StatePanel
+        eyebrow="Resource library"
+        title="This workspace is ready for the next product slice"
+        description="This area is designed for reading, summarizing, and turning reference material into practical revision support."
+        actionLabel="Open notes"
+        actionHref="/notes"
+      />
     </WorkspaceShell>
   );
 }
-

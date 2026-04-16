@@ -1,20 +1,19 @@
+import { StatePanel } from "@/components/state-panel";
 import { WorkspaceShell } from "@/components/workspace-shell";
 
-export default function ChatPage() {
+export default function Page() {
   return (
     <WorkspaceShell
-      title="Centralized Chat"
-      description="This workspace will host the orchestrator, librarian, and notes agents."
+      title="Centralized chat"
+      description="Continue multi-agent reasoning threads, clarify frameworks, and turn rough thoughts into structured study outputs."
     >
-      <section className="panel">
-        <p className="eyebrow">Next slice</p>
-        <h3>Streaming chat is being wired to the Go backend.</h3>
-        <p>
-          The page shell is ready. The next milestone will add conversation lists, agent selection,
-          message persistence, and streamed assistant replies.
-        </p>
-      </section>
+      <StatePanel
+        eyebrow="Reasoning workspace"
+        title="This workspace is ready for the next product slice"
+        description="Use the orchestrator, librarian, notes assistant, and clinical coach to move from uncertainty to a clearer diagnostic path."
+        actionLabel="Open dashboard"
+        actionHref="/dashboard"
+      />
     </WorkspaceShell>
   );
 }
-

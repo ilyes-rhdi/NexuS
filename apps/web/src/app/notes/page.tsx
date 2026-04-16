@@ -1,20 +1,19 @@
+import { StatePanel } from "@/components/state-panel";
 import { WorkspaceShell } from "@/components/workspace-shell";
 
-export default function NotesPage() {
+export default function Page() {
   return (
     <WorkspaceShell
       title="Notes"
-      description="Create, refine, and save study notes from chats or learning resources."
+      description="Create, refine, and save study notes from chats, simulations, or learning resources."
     >
-      <section className="panel">
-        <p className="eyebrow">Next slice</p>
-        <h3>Saved notes and note transforms will appear here.</h3>
-        <p>
-          The final MVP will let students keep manual notes and AI-generated versions side by side
-          for revision.
-        </p>
-      </section>
+      <StatePanel
+        eyebrow="Study notes"
+        title="This workspace is ready for the next product slice"
+        description="Keep manual notes and AI-transformed versions together so your reasoning stays reviewable and reusable."
+        actionLabel="Open library"
+        actionHref="/library"
+      />
     </WorkspaceShell>
   );
 }
-

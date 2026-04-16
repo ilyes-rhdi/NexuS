@@ -11,6 +11,7 @@ import (
 	"time"
 
 	"github.com/nexus-edu/nexus/apps/api/internal/auth"
+	"github.com/nexus-edu/nexus/apps/api/internal/clients"
 	"github.com/nexus-edu/nexus/apps/api/internal/config"
 	"github.com/nexus-edu/nexus/apps/api/internal/httpserver"
 	"github.com/nexus-edu/nexus/apps/api/internal/repository"
@@ -44,8 +45,27 @@ func main() {
 	}
 
 	tokenManager := auth.NewTokenManager(cfg.JWTSecret, cfg.JWTTTL)
+	aiClient := clients.NewAIServiceClient(cfg.AIServiceBaseURL)
 	authService := service.NewAuthService(store, tokenManager)
-	server := httpserver.New(cfg, store, authService, tokenManager)
+	dashboardService := service.NewDashboardService(store)
+	chatService := service.NewChatService(store, aiClient)
+	libraryService := service.NewLibraryService(store)
+	notesService := service.NewNotesService(store, aiClient)
+	simulationService := service.NewSimulationService(store, aiClient)
+	voiceService := service.NewVoiceService(aiClient)
+
+	server := httpserver.New(
+		cfg,
+		store,
+		authService,
+		dashboardService,
+		chatService,
+		libraryService,
+		notesService,
+		simulationService,
+		voiceService,
+		tokenManager,
+	)
 
 	httpServer := &http.Server{
 		Addr:              ":" + cfg.Port,
@@ -73,4 +93,3 @@ func main() {
 		log.Printf("shutdown: %v", err)
 	}
 }
-

@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>The Clinical Atelier - Live Simulation</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-fixed": "#cbe7f5",
+                        "primary-container": "#004eea",
+                        "on-primary": "#ffffff",
+                        "surface-bright": "#f7f9fb",
+                        "tertiary": "#005245",
+                        "background": "#f7f9fb",
+                        "on-tertiary-fixed": "#00201a",
+                        "tertiary-fixed": "#68fadd",
+                        "inverse-primary": "#b6c4ff",
+                        "outline-variant": "#c2c6d4",
+                        "inverse-surface": "#2d3133",
+                        "on-secondary-fixed": "#021f29",
+                        "on-surface-variant": "#424752",
+                        "on-primary-container": "#d1d8ff",
+                        "on-primary-fixed": "#001550",
+                        "primary-fixed": "#dce1ff",
+                        "tertiary-container": "#006c5c",
+                        "inverse-on-surface": "#eff1f3",
+                        "surface-container": "#eceef0",
+                        "primary": "#003bb4",
+                        "error": "#ba1a1a",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-high": "#e6e8ea",
+                        "on-secondary-container": "#4e6874",
+                        "surface-variant": "#e0e3e5",
+                        "surface-dim": "#d8dadc",
+                        "error-container": "#ffdad6",
+                        "surface-container-highest": "#e0e3e5",
+                        "on-error-container": "#93000a",
+                        "primary-fixed-dim": "#b6c4ff",
+                        "on-tertiary-fixed-variant": "#005145",
+                        "on-tertiary-container": "#5ef1d5",
+                        "on-secondary": "#ffffff",
+                        "surface-container-low": "#f2f4f6",
+                        "tertiary-fixed-dim": "#44ddc1",
+                        "on-background": "#191c1e",
+                        "outline": "#727783",
+                        "on-secondary-fixed-variant": "#304a55",
+                        "on-error": "#ffffff",
+                        "surface": "#f7f9fb",
+                        "on-surface": "#191c1e",
+                        "secondary": "#48626e",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-fixed-variant": "#003ab2",
+                        "surface-tint": "#004ee8",
+                        "secondary-fixed-dim": "#afcbd8",
+                        "secondary-container": "#cbe7f5"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3 { font-family: 'Manrope', sans-serif; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface flex min-h-screen overflow-hidden">
+<!-- SideNavBar (Shared Component) -->
+<aside class="fixed left-0 top-0 h-full z-40 overflow-y-auto px-4 py-6 bg-slate-100 dark:bg-slate-900 h-screen w-64 border-r-0 font-['Manrope'] text-sm font-medium">
+<div class="mb-10 flex items-center gap-3 px-2">
+<div class="w-8 h-8 rounded-lg bg-primary flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-sm" data-icon="clinical_notes">clinical_notes</span>
+</div>
+<span class="text-lg font-bold tracking-tight text-slate-900 dark:text-slate-100">The Clinical Atelier</span>
+</div>
+<nav class="space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="forum">forum</span>
+<span>Chat</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="menu_book">menu_book</span>
+<span>Library</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="edit_note">edit_note</span>
+<span>Notes</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 bg-white dark:bg-slate-800 text-blue-700 dark:text-blue-400 shadow-sm rounded-lg transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="model_training">model_training</span>
+<span>Simulations</span>
+</a>
+</nav>
+<div class="mt-auto pt-40 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span>Settings</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span>Support</span>
+</a>
+<div class="mt-6 flex items-center gap-3 px-3 py-4 border-t border-slate-200 dark:border-slate-800">
+<img alt="Medical Practitioner Profile" class="w-8 h-8 rounded-full bg-slate-200" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAdNUyuB-QQ9H0zLUX0fNZgXD11-FRFxj7ICLZG9GsF6ox-6gdm0dYYAyLstKBtc8H6ZC3EzgQwpnnN-PmILm7z2rT0f8Hz54KZQaTFZccRWFRw7ORgcGGS0phOGZxb2aLMki-Wq35jIbdog1eHo6pGhJB3q-P315Un58Iz8ewGJBl7Ld04FlJUWR7wathpxyJQ_rKQFM88GDsMohds1o8_tLNGprGlLSeQ7hvTysNdMRDveX8lmWCCyIXWKxF5NEre8qNdsmiEKSI"/>
+<div class="overflow-hidden">
+<p class="text-xs font-bold text-slate-900 dark:text-slate-100 truncate">Expert Workspace</p>
+<p class="text-[10px] text-slate-500 truncate">active_session: SIM-42</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Workspace -->
+<main class="flex-1 ml-64 flex flex-col h-screen overflow-hidden relative">
+<!-- TopNavBar (Shared Component Integration) -->
+<header class="flex items-center justify-between px-8 w-full h-16 sticky top-0 z-30 bg-white/80 dark:bg-slate-950/80 backdrop-blur-md border-b border-slate-100 dark:border-slate-800">
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-error animate-pulse"></div>
+<span class="text-xs font-semibold tracking-widest uppercase text-on-surface-variant">Live Simulation: Episode 04</span>
+</div>
+<div class="h-4 w-[1px] bg-outline-variant/30"></div>
+<div class="flex items-center gap-2 text-primary">
+<span class="material-symbols-outlined text-sm" data-icon="timer">timer</span>
+<span class="font-mono text-sm font-bold">14:22:05</span>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-900 rounded-full transition-colors">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-900 rounded-full transition-colors">
+<span class="material-symbols-outlined" data-icon="history_edu">history_edu</span>
+</button>
+<div class="h-8 w-8 rounded-full bg-primary-container/20 flex items-center justify-center overflow-hidden border border-primary-container/30">
+<img alt="Dr. Smith" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBug3kvgfjLLapcAlyQ6foanHYnXhL9JxHsrq_SptwJpHBoKz20Y_O1UcbucCwDbZ_xvr0NSoaxmUEqSJWzqrp1CiAdAIPYYoo26i7kIdZM17G5TMfCHscBglmb1SCmkr9SW1K_i7ZizZRAmr3A4Dq5brCJFIY_T5EuXpuYpFbqS9uM3oDwBk_EYGcYLZfw3kMpQbLxNljlSIPtMDrZGq3fmW-yQQl1SVcm0ts8hFOMNPvtbixcEziyu4m7TCsDXXcklIDdUrT75o0"/>
+</div>
+</div>
+</header>
+<!-- Simulation Canvas -->
+<div class="flex-1 flex overflow-hidden p-6 gap-6">
+<!-- Center: Virtual Patient & Transcript -->
+<div class="flex-1 flex flex-col gap-6">
+<!-- Silent Coach Indicator -->
+<div class="absolute top-20 right-80 z-20">
+<div class="bg-white/80 backdrop-blur-md px-4 py-3 rounded-xl shadow-lg border border-primary/10 flex items-center gap-3">
+<div class="relative">
+<span class="material-symbols-outlined text-primary" data-icon="visibility">visibility</span>
+<div class="absolute -top-1 -right-1 w-2 h-2 bg-primary rounded-full"></div>
+</div>
+<div>
+<p class="text-[10px] uppercase tracking-tighter font-bold text-primary">Silent Coach Active</p>
+<p class="text-xs text-on-surface-variant">Observing diagnostic reasoning...</p>
+</div>
+</div>
+</div>
+<!-- Patient Visualization Block -->
+<div class="relative h-[400px] bg-surface-container-low rounded-xl overflow-hidden group">
+<img class="w-full h-full object-cover grayscale-[0.2] transition-transform duration-700 group-hover:scale-105" data-alt="Hyper-realistic 3D digital medical human avatar sitting in a consultation room, soft clinical lighting, high detail skin textures, neutral expression" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCm3hZggrzgFtq45Z7inxBQpsFPKvkeaN0kOX7JxX9K7dN_No7AcxHzD8twRkoKF1w1KOhbuELCylgNNhkayFhuvYKddJf1gPQkdJZajv9Zw1miSK9PHuvVA2GwYowJ_Pve0vr7td2TYupBNE-L7vlfM_XoTmpgiOM3tdsRdaGKAmJtXv3vxoY7Dyd2vgQEIxJ3qr2iK5IkXREnP4gTReu_AFFA7uvlXxDPy4PrkyBTUQGqhkhOyLdoh-0UjAXlSpGAeTVXnicQVVQ"/>
+<!-- Overlay Overlay -->
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+<div class="absolute bottom-6 left-6 text-white">
+<h2 class="text-2xl font-bold font-headline leading-tight">Patient Case #0482: Elena Vance</h2>
+<p class="text-sm opacity-90 flex items-center gap-2">
+<span>42-year old female</span> • <span>Acute abdominal pain</span>
+</p>
+</div>
+<div class="absolute top-6 left-6 flex gap-2">
+<span class="bg-primary px-3 py-1 rounded-full text-[10px] font-bold text-white uppercase tracking-wider">Immersive Mode</span>
+<span class="bg-white/20 backdrop-blur-md px-3 py-1 rounded-full text-[10px] font-bold text-white uppercase tracking-wider">AI Responding...</span>
+</div>
+</div>
+<!-- Live Transcript Area -->
+<div class="flex-1 flex flex-col bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden border border-outline-variant/10">
+<div class="p-4 border-b border-surface-variant flex justify-between items-center bg-surface-container-low/30">
+<span class="text-xs font-bold text-on-surface-variant uppercase tracking-widest">Real-time Transcript</span>
+<span class="text-[10px] text-primary bg-primary/10 px-2 py-0.5 rounded">Semantic Accuracy: 98%</span>
+</div>
+<div class="flex-1 overflow-y-auto p-6 space-y-4">
+<!-- AI Response -->
+<div class="flex gap-4 max-w-[85%]">
+<div class="w-8 h-8 rounded-lg bg-surface-container-high flex-shrink-0 flex items-center justify-center">
+<span class="material-symbols-outlined text-sm" data-icon="person">person</span>
+</div>
+<div class="bg-surface-container-low p-4 rounded-2xl rounded-tl-none">
+<p class="text-sm text-on-surface leading-relaxed">The pain started about four hours ago. It's... it's like a dull ache right here, under my ribs on the right side. It gets much sharper if I try to take a deep breath.</p>
+</div>
+</div>
+<!-- User Input -->
+<div class="flex gap-4 max-w-[85%] ml-auto flex-row-reverse">
+<div class="w-8 h-8 rounded-lg bg-primary-container flex-shrink-0 flex items-center justify-center">
+<span class="material-symbols-outlined text-sm text-white" data-icon="medical_services">medical_services</span>
+</div>
+<div class="bg-primary text-white p-4 rounded-2xl rounded-tr-none">
+<p class="text-sm leading-relaxed">Has the pain radiated to your shoulder or back at all? And have you noticed any nausea since it began?</p>
+</div>
+</div>
+<!-- AI Response -->
+<div class="flex gap-4 max-w-[85%]">
+<div class="w-8 h-8 rounded-lg bg-surface-container-high flex-shrink-0 flex items-center justify-center">
+<span class="material-symbols-outlined text-sm" data-icon="person">person</span>
+</div>
+<div class="bg-surface-container-low p-4 rounded-2xl rounded-tl-none">
+<p class="text-sm text-on-surface leading-relaxed italic">Elena pauses, looking slightly uncomfortable.</p>
+<p class="text-sm text-on-surface leading-relaxed mt-2">Yes, actually. My right shoulder blade feels tight. I haven't vomited, but I definitely don't feel like eating anything. Just the thought of food makes me feel sick.</p>
+</div>
+</div>
+</div>
+<!-- Input Field -->
+<div class="p-6 bg-surface-container-lowest border-t border-surface-variant/50">
+<div class="relative flex items-center">
+<input class="w-full bg-surface-container-low border-none rounded-full py-4 pl-6 pr-24 text-sm focus:ring-2 focus:ring-primary/20 transition-all outline-none" placeholder="Ask a diagnostic question or perform an action..." type="text"/>
+<div class="absolute right-3 flex gap-2">
+<button class="w-10 h-10 rounded-full bg-surface-container-high text-on-surface-variant flex items-center justify-center hover:bg-surface-container-highest transition-colors">
+<span class="material-symbols-outlined" data-icon="mic">mic</span>
+</button>
+<button class="w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center shadow-lg shadow-primary/20 hover:scale-105 transition-transform">
+<span class="material-symbols-outlined" data-icon="send">send</span>
+</button>
+</div>
+</div>
+<div class="mt-3 flex gap-4 px-2">
+<button class="text-[10px] font-bold text-on-surface-variant/60 uppercase hover:text-primary transition-colors flex items-center gap-1">
+<span class="material-symbols-outlined text-xs" data-icon="stethoscope">stethoscope</span> Physical Exam
+                            </button>
+<button class="text-[10px] font-bold text-on-surface-variant/60 uppercase hover:text-primary transition-colors flex items-center gap-1">
+<span class="material-symbols-outlined text-xs" data-icon="lab_panel">lab_panel</span> Order Labs
+                            </button>
+<button class="text-[10px] font-bold text-on-surface-variant/60 uppercase hover:text-primary transition-colors flex items-center gap-1">
+<span class="material-symbols-outlined text-xs" data-icon="radiology">radiology</span> Imaging
+                            </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Sidebar: Patient Monitor (Medical Cockpit) -->
+<aside class="w-72 flex flex-col gap-4">
+<!-- Live Monitor Card -->
+<div class="bg-slate-950 rounded-xl p-5 border border-white/5 shadow-2xl">
+<div class="flex items-center justify-between mb-4">
+<span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Vital Signs</span>
+<div class="flex items-center gap-1">
+<div class="w-1.5 h-1.5 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.8)]"></div>
+<span class="text-[10px] text-emerald-500 font-mono">LIVE</span>
+</div>
+</div>
+<div class="space-y-6">
+<!-- Heart Rate -->
+<div class="flex justify-between items-end">
+<div>
+<p class="text-[10px] text-slate-500 uppercase font-bold">HR</p>
+<p class="text-3xl font-mono text-emerald-400 font-bold leading-none">88</p>
+</div>
+<div class="flex-1 h-8 mx-4 flex items-center overflow-hidden">
+<svg class="w-full h-full stroke-emerald-500/50 stroke-2 fill-none" viewbox="0 0 100 20">
+<path d="M0,10 L10,10 L12,5 L15,15 L18,10 L30,10 L32,0 L35,20 L38,10 L50,10 L52,5 L55,15 L58,10 L70,10 L72,0 L75,20 L78,10 L90,10 L92,5 L95,15 L100,10"></path>
+</svg>
+</div>
+<p class="text-[10px] text-slate-500 font-mono">BPM</p>
+</div>
+<!-- SpO2 -->
+<div class="flex justify-between items-end">
+<div>
+<p class="text-[10px] text-slate-500 uppercase font-bold">SpO2</p>
+<p class="text-3xl font-mono text-blue-400 font-bold leading-none">98</p>
+</div>
+<div class="flex-1 h-8 mx-4 flex items-center overflow-hidden opacity-30">
+<svg class="w-full h-full stroke-blue-400 stroke-1 fill-none" viewbox="0 0 100 20">
+<path d="M0,10 Q5,0 10,10 T20,10 T30,10 T40,10 T50,10 T60,10 T70,10 T80,10 T90,10 T100,10"></path>
+</svg>
+</div>
+<p class="text-[10px] text-slate-500 font-mono">%</p>
+</div>
+<!-- BP -->
+<div class="flex justify-between items-end">
+<div>
+<p class="text-[10px] text-slate-500 uppercase font-bold">BP</p>
+<p class="text-2xl font-mono text-white font-bold leading-none">138/82</p>
+</div>
+<p class="text-[10px] text-slate-500 font-mono">mmHg</p>
+</div>
+<!-- Temp -->
+<div class="flex justify-between items-end">
+<div>
+<p class="text-[10px] text-slate-500 uppercase font-bold">Temp</p>
+<p class="text-2xl font-mono text-white font-bold leading-none">37.8</p>
+</div>
+<p class="text-[10px] text-slate-500 font-mono">°C</p>
+</div>
+</div>
+</div>
+<!-- Simulation Progress / Log -->
+<div class="flex-1 bg-surface-container-low rounded-xl p-5 border border-outline-variant/10 overflow-hidden flex flex-col">
+<h3 class="text-xs font-bold text-on-surface uppercase tracking-widest mb-4">Event Log</h3>
+<div class="flex-1 overflow-y-auto space-y-4">
+<div class="flex gap-3">
+<div class="w-1 h-8 bg-primary rounded-full"></div>
+<div>
+<p class="text-[10px] text-on-surface-variant font-mono">14:15:22</p>
+<p class="text-xs font-medium">Session Initialized</p>
+</div>
+</div>
+<div class="flex gap-3">
+<div class="w-1 h-8 bg-primary rounded-full"></div>
+<div>
+<p class="text-[10px] text-on-surface-variant font-mono">14:18:05</p>
+<p class="text-xs font-medium">History: Chief Complaint obtained</p>
+</div>
+</div>
+<div class="flex gap-3">
+<div class="w-1 h-8 bg-outline-variant rounded-full"></div>
+<div>
+<p class="text-[10px] text-on-surface-variant font-mono">14:21:12</p>
+<p class="text-xs font-medium">History: Associated Symptoms identified</p>
+</div>
+</div>
+<div class="flex gap-3">
+<div class="w-1 h-8 border-l border-dashed border-outline-variant"></div>
+<div>
+<p class="text-[10px] text-on-surface-variant/40 font-mono">PENDING</p>
+<p class="text-xs font-medium text-on-surface-variant/60">Risk Factor Screening</p>
+</div>
+</div>
+</div>
+<div class="mt-4 pt-4 border-t border-surface-variant/50">
+<button class="w-full py-3 bg-white text-primary border border-primary/20 rounded-lg text-xs font-bold hover:bg-primary hover:text-white transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm" data-icon="exit_to_app">exit_to_app</span>
+                            Submit Diagnosis
+                        </button>
+</div>
+</div>
+</aside>
+</div>
+</main>
+</body></html>

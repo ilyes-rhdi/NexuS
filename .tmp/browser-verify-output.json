@@ -1,0 +1,643 @@
+{
+  "generatedAt": "2026-04-15T16:40:01.417Z",
+  "routes": [
+    {
+      "route": "/",
+      "visitedUrl": "http://localhost:3000/login",
+      "status": "working",
+      "checks": [
+        "Anonymous visit to / redirects to /login"
+      ],
+      "errors": [],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiCalls": []
+    },
+    {
+      "route": "/login",
+      "visitedUrl": "http://localhost:3000/dashboard",
+      "status": "working",
+      "checks": [
+        "Login page heading rendered",
+        "Login form submitted and redirected to /dashboard"
+      ],
+      "errors": [],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiCalls": [
+        {
+          "at": "2026-04-15T16:39:59.351Z",
+          "url": "http://localhost:8080/v1/auth/login",
+          "status": 200,
+          "method": "POST",
+          "resourceType": "fetch",
+          "body": "{\"user\":{\"id\":\"f6de9af5-ed56-48a6-a0b5-2b1dbba6ab65\",\"email\":\"student@nexus.local\",\"fullName\":\"Demo Student\",\"role\":\"student\",\"createdAt\":\"2026-04-15T11:54:27.374144Z\"}}\n"
+        }
+      ]
+    },
+    {
+      "route": "/dashboard",
+      "visitedUrl": "http://localhost:3000/dashboard",
+      "status": "working",
+      "checks": [
+        "Dashboard heading and metrics rendered after login"
+      ],
+      "errors": [],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiCalls": [
+        {
+          "at": "2026-04-15T16:39:59.515Z",
+          "url": "http://localhost:8080/v1/dashboard/summary",
+          "status": 200,
+          "method": "GET",
+          "resourceType": "fetch",
+          "body": "{\"conversationCount\":5,\"noteCount\":5,\"documentCount\":2,\"simulationCount\":11,\"recentConversations\":[{\"id\":\"759fb1d4-d836-48c1-b6b6-e36b207c39e1\",\"userId\":\"f6de9af5-ed56-48a6-a0b5-2b1dbba6ab65\",\"title\":\"Give me a short framework for chest pain history...\",\"agentId\":\"orchestrator\",\"createdAt\":\"2026-04-15T13:10:04.052175Z\",\"updatedAt\":\"2026-04-15T16:23:32.070956Z\"},{\"id\":\"0210066c-62c2-4ebb-8e8a-e6354435d1df\",\"userId\":\"f6de9af5-ed56-48a6-a0b5-2b1dbba6ab65\",\"title\":\"Validation check\",\"agentId\":\"orchestrator\",\"createdAt\":\"2026-04-15T12:38:33.402739Z\",\"updatedAt\":\"2026-04-15T13:09:40.419717Z\"},{\"id\":..."
+        },
+        {
+          "at": "2026-04-15T16:39:59.515Z",
+          "url": "http://localhost:8080/v1/auth/me",
+          "status": 200,
+          "method": "GET",
+          "resourceType": "fetch",
+          "body": "{\"user\":{\"id\":\"f6de9af5-ed56-48a6-a0b5-2b1dbba6ab65\",\"email\":\"student@nexus.local\",\"fullName\":\"Demo Student\",\"role\":\"student\",\"createdAt\":\"2026-04-15T11:54:27.374144Z\"}}\n"
+        },
+        {
+          "at": "2026-04-15T16:39:59.515Z",
+          "url": "http://localhost:8080/v1/dashboard/summary",
+          "status": 200,
+          "method": "GET",
+          "resourceType": "fetch",
+          "body": "{\"conversationCount\":5,\"noteCount\":5,\"documentCount\":2,\"simulationCount\":11,\"recentConversations\":[{\"id\":\"759fb1d4-d836-48c1-b6b6-e36b207c39e1\",\"userId\":\"f6de9af5-ed56-48a6-a0b5-2b1dbba6ab65\",\"title\":\"Give me a short framework for chest pain history...\",\"agentId\":\"orchestrator\",\"createdAt\":\"2026-04-15T13:10:04.052175Z\",\"updatedAt\":\"2026-04-15T16:23:32.070956Z\"},{\"id\":\"0210066c-62c2-4ebb-8e8a-e6354435d1df\",\"userId\":\"f6de9af5-ed56-48a6-a0b5-2b1dbba6ab65\",\"title\":\"Validation check\",\"agentId\":\"orchestrator\",\"createdAt\":\"2026-04-15T12:38:33.402739Z\",\"updatedAt\":\"2026-04-15T13:09:40.419717Z\"},{\"id\":..."
+        }
+      ]
+    },
+    {
+      "route": "/chat",
+      "visitedUrl": "http://localhost:3000/chat",
+      "status": "working",
+      "checks": [
+        "Chat route rendered via sidebar navigation",
+        "Chat send flow created a conversation and streamed an assistant response"
+      ],
+      "errors": [],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiCalls": [
+        {
+          "at": "2026-04-15T16:39:59.673Z",
+          "url": "http://localhost:8080/v1/agents",
+          "status": 200,
+          "method": "GET",
+          "resourceType": "fetch",
+          "body": "{\"agents\":[{\"id\":\"clinical-coach\",\"name\":\"Clinical Coach\",\"description\":\"Evaluates questioning, reasoning, safety, and communication.\",\"createdAt\":\"2026-04-15T11:54:27.49369Z\"},{\"id\":\"librarian\",\"name\":\"Librarian\",\"description\":\"Helps summarize and contextualize medical learning resources.\",\"createdAt\":\"2026-04-15T11:54:27.459812Z\"},{\"id\":\"notes\",\"name\":\"Notes Assistant\",\"description\":\"Turns content into concise study notes, rewrites, and simplified explanations.\",\"createdAt\":\"2026-04-15T11:54:27.467265Z\"},{\"id\":\"orchestrator\",\"name\":\"Orchestrator\",\"description\":\"Routes general clinical reason..."
+        },
+        {
+          "at": "2026-04-15T16:39:59.685Z",
+          "url": "http://localhost:8080/v1/conversations",
+          "status": 200,
+          "method": "GET",
+          "resourceType": "fetch",
+          "body": "{\"conversations\":[{\"id\":\"759fb1d4-d836-48c1-b6b6-e36b207c39e1\",\"userId\":\"f6de9af5-ed56-48a6-a0b5-2b1dbba6ab65\",\"title\":\"Give me a short framework for chest pain history...\",\"agentId\":\"orchestrator\",\"createdAt\":\"2026-04-15T13:10:04.052175Z\",\"updatedAt\":\"2026-04-15T16:23:32.070956Z\"},{\"id\":\"0210066c-62c2-4ebb-8e8a-e6354435d1df\",\"userId\":\"f6de9af5-ed56-48a6-a0b5-2b1dbba6ab65\",\"title\":\"Validation check\",\"agentId\":\"orchestrator\",\"createdAt\":\"2026-04-15T12:38:33.402739Z\",\"updatedAt\":\"2026-04-15T13:09:40.419717Z\"},{\"id\":\"e8391bfd-fcd1-4116-ae6f-1b2d88726c44\",\"userId\":\"f6de9af5-ed56-48a6-a0b5-2b1dbba6..."
+        },
+        {
+          "at": "2026-04-15T16:39:59.685Z",
+          "url": "http://localhost:8080/v1/agents",
+          "status": 200,
+          "method": "GET",
+          "resourceType": "fetch",
+          "body": "{\"agents\":[{\"id\":\"clinical-coach\",\"name\":\"Clinical Coach\",\"description\":\"Evaluates questioning, reasoning, safety, and communication.\",\"createdAt\":\"2026-04-15T11:54:27.49369Z\"},{\"id\":\"librarian\",\"name\":\"Librarian\",\"description\":\"Helps summarize and contextualize medical learning resources.\",\"createdAt\":\"2026-04-15T11:54:27.459812Z\"},{\"id\":\"notes\",\"name\":\"Notes Assistant\",\"description\":\"Turns content into concise study notes, rewrites, and simplified explanations.\",\"createdAt\":\"2026-04-15T11:54:27.467265Z\"},{\"id\":\"orchestrator\",\"name\":\"Orchestrator\",\"description\":\"Routes general clinical reason..."
+        },
+        {
+          "at": "2026-04-15T16:39:59.685Z",
+          "url": "http://localhost:8080/v1/conversations",
+          "status": 200,
+          "method": "GET",
+          "resourceType": "fetch",
+          "body": "{\"conversations\":[{\"id\":\"759fb1d4-d836-48c1-b6b6-e36b207c39e1\",\"userId\":\"f6de9af5-ed56-48a6-a0b5-2b1dbba6ab65\",\"title\":\"Give me a short framework for chest pain history...\",\"agentId\":\"orchestrator\",\"createdAt\":\"2026-04-15T13:10:04.052175Z\",\"updatedAt\":\"2026-04-15T16:23:32.070956Z\"},{\"id\":\"0210066c-62c2-4ebb-8e8a-e6354435d1df\",\"userId\":\"f6de9af5-ed56-48a6-a0b5-2b1dbba6ab65\",\"title\":\"Validation check\",\"agentId\":\"orchestrator\",\"createdAt\":\"2026-04-15T12:38:33.402739Z\",\"updatedAt\":\"2026-04-15T13:09:40.419717Z\"},{\"id\":\"e8391bfd-fcd1-4116-ae6f-1b2d88726c44\",\"userId\":\"f6de9af5-ed56-48a6-a0b5-2b1dbba6..."
+        },
+        {
+          "at": "2026-04-15T16:39:59.703Z",
+          "url": "http://localhost:8080/v1/conversations/759fb1d4-d836-48c1-b6b6-e36b207c39e1/messages",
+          "status": 200,
+          "method": "GET",
+          "resourceType": "fetch",
+          "body": "{\"messages\":[{\"id\":\"b3c509f2-e1bf-4a2c-a751-7376faf9c633\",\"conversationId\":\"759fb1d4-d836-48c1-b6b6-e36b207c39e1\",\"role\":\"user\",\"content\":\"Give me a short framework for chest pain history taking.\",\"status\":\"complete\",\"createdAt\":\"2026-04-15T15:48:57.828306Z\"},{\"id\":\"55d4c12c-7395-45e9-8965-01e01f4b7cec\",\"conversationId\":\"759fb1d4-d836-48c1-b6b6-e36b207c39e1\",\"role\":\"assistant\",\"content\":\"Educational reasoning path:\\n1. Start by clarifying the main problem: Give me a short framework for chest pain history taking.\\n2. Ask for red flags, timing, severity, and key associated symptoms before narrow..."
+        }
+      ]
+    },
+    {
+      "route": "/library",
+      "visitedUrl": "http://localhost:3000/notes?noteId=59ae0b93-03b5-4be4-9639-fd6d684ce966",
+      "status": "working",
+      "checks": [
+        "Library route rendered seeded documents",
+        "Create note action navigated into notes workspace"
+      ],
+      "errors": [],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiCalls": [
+        {
+          "at": "2026-04-15T16:39:59.869Z",
+          "url": "http://localhost:8080/v1/conversations/759fb1d4-d836-48c1-b6b6-e36b207c39e1/messages",
+          "status": 201,
+          "method": "POST",
+          "resourceType": "fetch",
+          "body": "{\"assistantMessage\":{\"id\":\"71346afc-ba0e-4dec-91c4-4decfcdb1360\",\"conversationId\":\"759fb1d4-d836-48c1-b6b6-e36b207c39e1\",\"role\":\"assistant\",\"content\":\"\",\"status\":\"pending\",\"createdAt\":\"2026-04-15T16:39:59.835531Z\"},\"userMessage\":{\"id\":\"1626ca5f-151f-4253-aba5-2865425d7dc3\",\"conversationId\":\"759fb1d4-d836-48c1-b6b6-e36b207c39e1\",\"role\":\"user\",\"content\":\"Give me a short framework for chest pain history taking.\",\"status\":\"complete\",\"createdAt\":\"2026-04-15T16:39:59.829015Z\"}}\n"
+        },
+        {
+          "at": "2026-04-15T16:39:59.874Z",
+          "url": "http://localhost:8080/v1/conversations",
+          "status": 200,
+          "method": "GET",
+          "resourceType": "fetch",
+          "body": "{\"conversations\":[{\"id\":\"759fb1d4-d836-48c1-b6b6-e36b207c39e1\",\"userId\":\"f6de9af5-ed56-48a6-a0b5-2b1dbba6ab65\",\"title\":\"Give me a short framework for chest pain history...\",\"agentId\":\"orchestrator\",\"createdAt\":\"2026-04-15T13:10:04.052175Z\",\"updatedAt\":\"2026-04-15T16:39:59.83918Z\"},{\"id\":\"0210066c-62c2-4ebb-8e8a-e6354435d1df\",\"userId\":\"f6de9af5-ed56-48a6-a0b5-2b1dbba6ab65\",\"title\":\"Validation check\",\"agentId\":\"orchestrator\",\"createdAt\":\"2026-04-15T12:38:33.402739Z\",\"updatedAt\":\"2026-04-15T13:09:40.419717Z\"},{\"id\":\"e8391bfd-fcd1-4116-ae6f-1b2d88726c44\",\"userId\":\"f6de9af5-ed56-48a6-a0b5-2b1dbba6a..."
+        },
+        {
+          "at": "2026-04-15T16:40:00.088Z",
+          "url": "http://localhost:8080/v1/conversations/759fb1d4-d836-48c1-b6b6-e36b207c39e1/stream?assistantMessageId=71346afc-ba0e-4dec-91c4-4decfcdb1360",
+          "status": "FAILED",
+          "method": "GET",
+          "resourceType": "eventsource",
+          "body": "net::ERR_ABORTED"
+        },
+        {
+          "at": "2026-04-15T16:40:00.092Z",
+          "url": "http://localhost:8080/v1/conversations/759fb1d4-d836-48c1-b6b6-e36b207c39e1/stream?assistantMessageId=71346afc-ba0e-4dec-91c4-4decfcdb1360",
+          "status": 200,
+          "method": "GET",
+          "resourceType": "eventsource",
+          "body": "<<unavailable: response.text: Protocol error (Network.getResponseBody): No data found for resource with given identifier>>"
+        },
+        {
+          "at": "2026-04-15T16:40:00.102Z",
+          "url": "http://localhost:8080/v1/documents",
+          "status": 200,
+          "method": "GET",
+          "resourceType": "fetch",
+          "body": "{\"documents\":[{\"id\":\"4fc8d32e-93ce-477a-b830-1baae904b902\",\"slug\":\"abdominal-pain-reasoning\",\"title\":\"Abdominal Pain Reasoning for Early Learners\",\"type\":\"article\",\"summary\":\"A study-oriented overview of abdominal pain location, red flags, and useful questioning habits.\",\"content\":\"Abdominal pain evaluation begins with the site of pain, onset, progression, character, severity, aggravating and relieving factors, bowel symptoms, urinary symptoms, gynecologic context when relevant, appetite, vomiting, and fever. Learners should remember that migration of pain, guarding, systemic upset, and inabil..."
+        },
+        {
+          "at": "2026-04-15T16:40:00.102Z",
+          "url": "http://localhost:8080/v1/notes",
+          "status": 200,
+          "method": "GET",
+          "resourceType": "fetch",
+          "body": "{\"notes\":[{\"id\":\"59ae0b93-03b5-4be4-9639-fd6d684ce966\",\"userId\":\"f6de9af5-ed56-48a6-a0b5-2b1dbba6ab65\",\"sourceDocumentId\":\"4fc8d32e-93ce-477a-b830-1baae904b902\",\"title\":\"Chest pain study note Verification 1776270213175\",\"content\":\"Abdominal pain evaluation begins with the site of pain, onset, progression, character, severity, aggravating and relieving factors, bowel symptoms, urinary symptoms, gynecologic context when relevant, appetite, vomiting, and fever. Learners should remember that migration of pain, guarding, systemic upset, and inability to tolerate oral intake may signal a more urgent..."
+        },
+        {
+          "at": "2026-04-15T16:40:00.106Z",
+          "url": "http://localhost:8080/v1/documents",
+          "status": 200,
+          "method": "GET",
+          "resourceType": "fetch",
+          "body": "{\"documents\":[{\"id\":\"4fc8d32e-93ce-477a-b830-1baae904b902\",\"slug\":\"abdominal-pain-reasoning\",\"title\":\"Abdominal Pain Reasoning for Early Learners\",\"type\":\"article\",\"summary\":\"A study-oriented overview of abdominal pain location, red flags, and useful questioning habits.\",\"content\":\"Abdominal pain evaluation begins with the site of pain, onset, progression, character, severity, aggravating and relieving factors, bowel symptoms, urinary symptoms, gynecologic context when relevant, appetite, vomiting, and fever. Learners should remember that migration of pain, guarding, systemic upset, and inabil..."
+        },
+        {
+          "at": "2026-04-15T16:40:00.106Z",
+          "url": "http://localhost:8080/v1/notes",
+          "status": 200,
+          "method": "GET",
+          "resourceType": "fetch",
+          "body": "{\"notes\":[{\"id\":\"59ae0b93-03b5-4be4-9639-fd6d684ce966\",\"userId\":\"f6de9af5-ed56-48a6-a0b5-2b1dbba6ab65\",\"sourceDocumentId\":\"4fc8d32e-93ce-477a-b830-1baae904b902\",\"title\":\"Chest pain study note Verification 1776270213175\",\"content\":\"Abdominal pain evaluation begins with the site of pain, onset, progression, character, severity, aggravating and relieving factors, bowel symptoms, urinary symptoms, gynecologic context when relevant, appetite, vomiting, and fever. Learners should remember that migration of pain, guarding, systemic upset, and inability to tolerate oral intake may signal a more urgent..."
+        }
+      ]
+    },
+    {
+      "route": "/notes",
+      "visitedUrl": "http://localhost:3000/notes?noteId=59ae0b93-03b5-4be4-9639-fd6d684ce966",
+      "status": "working",
+      "checks": [
+        "Notes route loaded selected note and saved edits",
+        "Note transform completed and updated the note"
+      ],
+      "errors": [],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiCalls": [
+        {
+          "at": "2026-04-15T16:40:00.274Z",
+          "url": "http://localhost:8080/v1/notes",
+          "status": 200,
+          "method": "GET",
+          "resourceType": "fetch",
+          "body": "{\"notes\":[{\"id\":\"59ae0b93-03b5-4be4-9639-fd6d684ce966\",\"userId\":\"f6de9af5-ed56-48a6-a0b5-2b1dbba6ab65\",\"sourceDocumentId\":\"4fc8d32e-93ce-477a-b830-1baae904b902\",\"title\":\"Chest pain study note Verification 1776270213175\",\"content\":\"Abdominal pain evaluation begins with the site of pain, onset, progression, character, severity, aggravating and relieving factors, bowel symptoms, urinary symptoms, gynecologic context when relevant, appetite, vomiting, and fever. Learners should remember that migration of pain, guarding, systemic upset, and inability to tolerate oral intake may signal a more urgent..."
+        },
+        {
+          "at": "2026-04-15T16:40:00.274Z",
+          "url": "http://localhost:8080/v1/documents",
+          "status": 200,
+          "method": "GET",
+          "resourceType": "fetch",
+          "body": "{\"documents\":[{\"id\":\"4fc8d32e-93ce-477a-b830-1baae904b902\",\"slug\":\"abdominal-pain-reasoning\",\"title\":\"Abdominal Pain Reasoning for Early Learners\",\"type\":\"article\",\"summary\":\"A study-oriented overview of abdominal pain location, red flags, and useful questioning habits.\",\"content\":\"Abdominal pain evaluation begins with the site of pain, onset, progression, character, severity, aggravating and relieving factors, bowel symptoms, urinary symptoms, gynecologic context when relevant, appetite, vomiting, and fever. Learners should remember that migration of pain, guarding, systemic upset, and inabil..."
+        },
+        {
+          "at": "2026-04-15T16:40:00.283Z",
+          "url": "http://localhost:8080/v1/notes",
+          "status": 200,
+          "method": "GET",
+          "resourceType": "fetch",
+          "body": "{\"notes\":[{\"id\":\"59ae0b93-03b5-4be4-9639-fd6d684ce966\",\"userId\":\"f6de9af5-ed56-48a6-a0b5-2b1dbba6ab65\",\"sourceDocumentId\":\"4fc8d32e-93ce-477a-b830-1baae904b902\",\"title\":\"Chest pain study note Verification 1776270213175\",\"content\":\"Abdominal pain evaluation begins with the site of pain, onset, progression, character, severity, aggravating and relieving factors, bowel symptoms, urinary symptoms, gynecologic context when relevant, appetite, vomiting, and fever. Learners should remember that migration of pain, guarding, systemic upset, and inability to tolerate oral intake may signal a more urgent..."
+        },
+        {
+          "at": "2026-04-15T16:40:00.287Z",
+          "url": "http://localhost:8080/v1/documents",
+          "status": 200,
+          "method": "GET",
+          "resourceType": "fetch",
+          "body": "{\"documents\":[{\"id\":\"4fc8d32e-93ce-477a-b830-1baae904b902\",\"slug\":\"abdominal-pain-reasoning\",\"title\":\"Abdominal Pain Reasoning for Early Learners\",\"type\":\"article\",\"summary\":\"A study-oriented overview of abdominal pain location, red flags, and useful questioning habits.\",\"content\":\"Abdominal pain evaluation begins with the site of pain, onset, progression, character, severity, aggravating and relieving factors, bowel symptoms, urinary symptoms, gynecologic context when relevant, appetite, vomiting, and fever. Learners should remember that migration of pain, guarding, systemic upset, and inabil..."
+        },
+        {
+          "at": "2026-04-15T16:40:00.408Z",
+          "url": "http://localhost:8080/v1/notes/59ae0b93-03b5-4be4-9639-fd6d684ce966",
+          "status": 200,
+          "method": "PATCH",
+          "resourceType": "fetch",
+          "body": "{\"note\":{\"id\":\"59ae0b93-03b5-4be4-9639-fd6d684ce966\",\"userId\":\"f6de9af5-ed56-48a6-a0b5-2b1dbba6ab65\",\"sourceDocumentId\":\"4fc8d32e-93ce-477a-b830-1baae904b902\",\"title\":\"Chest pain study note Verification 1776271200283\",\"content\":\"Initial note content for Verification 1776271200283.\",\"createdAt\":\"2026-04-15T12:38:09.816122Z\",\"updatedAt\":\"2026-04-15T16:40:00.380775Z\"}}\n"
+        },
+        {
+          "at": "2026-04-15T16:40:00.550Z",
+          "url": "http://localhost:8080/v1/notes/59ae0b93-03b5-4be4-9639-fd6d684ce966/transform",
+          "status": 200,
+          "method": "POST",
+          "resourceType": "fetch",
+          "body": "{\"note\":{\"id\":\"59ae0b93-03b5-4be4-9639-fd6d684ce966\",\"userId\":\"f6de9af5-ed56-48a6-a0b5-2b1dbba6ab65\",\"sourceDocumentId\":\"4fc8d32e-93ce-477a-b830-1baae904b902\",\"title\":\"Chest pain study note Verification 1776271200283\",\"content\":\"Abdominal pain evaluation begins with the site of pain, onset, progression, character, severity, aggravating and relieving factors, bowel symptoms, urinary symptoms, gynecologic context when relevant, appetite, vomiting, and fever. Learners should remember that migration of pain, guarding, systemic upset, and inability to tolerate oral intake may signal a more urgent s..."
+        }
+      ]
+    },
+    {
+      "route": "/simulation",
+      "visitedUrl": "http://localhost:3000/simulation/c7181c7b-2929-4b21-97da-7f668d8a446e",
+      "status": "working",
+      "checks": [
+        "Simulation index rendered seeded cases",
+        "Starting a case created a session and navigated to the dynamic session route"
+      ],
+      "errors": [],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiCalls": [
+        {
+          "at": "2026-04-15T16:40:00.758Z",
+          "url": "http://localhost:8080/v1/simulation/cases",
+          "status": 200,
+          "method": "GET",
+          "resourceType": "fetch",
+          "body": "{\"cases\":[{\"id\":\"72a181be-e1c3-4f78-b6bf-0f8b0c5ba1be\",\"slug\":\"chest-pain\",\"title\":\"Chest Pain While Climbing Stairs\",\"chiefComplaint\":\"Chest pain\",\"difficulty\":\"intermediate\",\"data\":{\"persona\":{\"age\":58,\"name\":\"Musa Bello\",\"gender\":\"male\",\"demeanor\":\"worried but cooperative\",\"occupation\":\"bus driver\"},\"appearance\":\"The patient looks anxious and mildly sweaty but is speaking in full sentences.\",\"mustAskTopics\":[\"onset\",\"location\",\"character\",\"severity\",\"radiation\",\"associated_symptoms\",\"aggravating_factors\",\"relieving_factors\",\"past_medical_history\",\"medications\",\"social_history\",\"family_histo..."
+        },
+        {
+          "at": "2026-04-15T16:40:00.758Z",
+          "url": "http://localhost:8080/v1/simulation/cases",
+          "status": 200,
+          "method": "GET",
+          "resourceType": "fetch",
+          "body": "{\"cases\":[{\"id\":\"72a181be-e1c3-4f78-b6bf-0f8b0c5ba1be\",\"slug\":\"chest-pain\",\"title\":\"Chest Pain While Climbing Stairs\",\"chiefComplaint\":\"Chest pain\",\"difficulty\":\"intermediate\",\"data\":{\"persona\":{\"age\":58,\"name\":\"Musa Bello\",\"gender\":\"male\",\"demeanor\":\"worried but cooperative\",\"occupation\":\"bus driver\"},\"appearance\":\"The patient looks anxious and mildly sweaty but is speaking in full sentences.\",\"mustAskTopics\":[\"onset\",\"location\",\"character\",\"severity\",\"radiation\",\"associated_symptoms\",\"aggravating_factors\",\"relieving_factors\",\"past_medical_history\",\"medications\",\"social_history\",\"family_histo..."
+        },
+        {
+          "at": "2026-04-15T16:40:00.819Z",
+          "url": "http://localhost:8080/v1/simulation/sessions",
+          "status": 201,
+          "method": "POST",
+          "resourceType": "fetch",
+          "body": "{\"session\":{\"id\":\"c7181c7b-2929-4b21-97da-7f668d8a446e\",\"userId\":\"f6de9af5-ed56-48a6-a0b5-2b1dbba6ab65\",\"caseId\":\"72a181be-e1c3-4f78-b6bf-0f8b0c5ba1be\",\"status\":\"active\",\"startedAt\":\"2026-04-15T16:40:00.806123Z\",\"case\":{\"id\":\"72a181be-e1c3-4f78-b6bf-0f8b0c5ba1be\",\"slug\":\"chest-pain\",\"title\":\"Chest Pain While Climbing Stairs\",\"chiefComplaint\":\"Chest pain\",\"difficulty\":\"intermediate\",\"data\":{\"persona\":{\"age\":58,\"name\":\"Musa Bello\",\"gender\":\"male\",\"demeanor\":\"worried but cooperative\",\"occupation\":\"bus driver\"},\"appearance\":\"The patient looks anxious and mildly sweaty but is speaking in full sente..."
+        }
+      ]
+    },
+    {
+      "route": "/simulation/[sessionId]",
+      "visitedUrl": "http://localhost:3000/simulation/c7181c7b-2929-4b21-97da-7f668d8a446e",
+      "status": "working",
+      "checks": [
+        "Simulation turn submission added patient response",
+        "Simulation finalization displayed evaluation output"
+      ],
+      "errors": [],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiCalls": [
+        {
+          "at": "2026-04-15T16:40:00.964Z",
+          "url": "http://localhost:8080/v1/simulation/sessions/c7181c7b-2929-4b21-97da-7f668d8a446e",
+          "status": 200,
+          "method": "GET",
+          "resourceType": "fetch",
+          "body": "{\"session\":{\"id\":\"c7181c7b-2929-4b21-97da-7f668d8a446e\",\"userId\":\"f6de9af5-ed56-48a6-a0b5-2b1dbba6ab65\",\"caseId\":\"72a181be-e1c3-4f78-b6bf-0f8b0c5ba1be\",\"status\":\"active\",\"startedAt\":\"2026-04-15T16:40:00.806123Z\",\"case\":{\"id\":\"72a181be-e1c3-4f78-b6bf-0f8b0c5ba1be\",\"slug\":\"chest-pain\",\"title\":\"Chest Pain While Climbing Stairs\",\"chiefComplaint\":\"Chest pain\",\"difficulty\":\"intermediate\",\"data\":{\"persona\":{\"age\":58,\"name\":\"Musa Bello\",\"gender\":\"male\",\"demeanor\":\"worried but cooperative\",\"occupation\":\"bus driver\"},\"appearance\":\"The patient looks anxious and mildly sweaty but is speaking in full sente..."
+        },
+        {
+          "at": "2026-04-15T16:40:00.964Z",
+          "url": "http://localhost:8080/v1/simulation/sessions/c7181c7b-2929-4b21-97da-7f668d8a446e",
+          "status": 200,
+          "method": "GET",
+          "resourceType": "fetch",
+          "body": "{\"session\":{\"id\":\"c7181c7b-2929-4b21-97da-7f668d8a446e\",\"userId\":\"f6de9af5-ed56-48a6-a0b5-2b1dbba6ab65\",\"caseId\":\"72a181be-e1c3-4f78-b6bf-0f8b0c5ba1be\",\"status\":\"active\",\"startedAt\":\"2026-04-15T16:40:00.806123Z\",\"case\":{\"id\":\"72a181be-e1c3-4f78-b6bf-0f8b0c5ba1be\",\"slug\":\"chest-pain\",\"title\":\"Chest Pain While Climbing Stairs\",\"chiefComplaint\":\"Chest pain\",\"difficulty\":\"intermediate\",\"data\":{\"persona\":{\"age\":58,\"name\":\"Musa Bello\",\"gender\":\"male\",\"demeanor\":\"worried but cooperative\",\"occupation\":\"bus driver\"},\"appearance\":\"The patient looks anxious and mildly sweaty but is speaking in full sente..."
+        },
+        {
+          "at": "2026-04-15T16:40:01.102Z",
+          "url": "http://localhost:8080/v1/simulation/sessions/c7181c7b-2929-4b21-97da-7f668d8a446e/turns",
+          "status": 200,
+          "method": "POST",
+          "resourceType": "fetch",
+          "body": "{\"session\":{\"id\":\"c7181c7b-2929-4b21-97da-7f668d8a446e\",\"userId\":\"f6de9af5-ed56-48a6-a0b5-2b1dbba6ab65\",\"caseId\":\"72a181be-e1c3-4f78-b6bf-0f8b0c5ba1be\",\"status\":\"active\",\"startedAt\":\"2026-04-15T16:40:00.806123Z\",\"case\":{\"id\":\"72a181be-e1c3-4f78-b6bf-0f8b0c5ba1be\",\"slug\":\"chest-pain\",\"title\":\"Chest Pain While Climbing Stairs\",\"chiefComplaint\":\"Chest pain\",\"difficulty\":\"intermediate\",\"data\":{\"persona\":{\"age\":58,\"name\":\"Musa Bello\",\"gender\":\"male\",\"demeanor\":\"worried but cooperative\",\"occupation\":\"bus driver\"},\"appearance\":\"The patient looks anxious and mildly sweaty but is speaking in full sente..."
+        },
+        {
+          "at": "2026-04-15T16:40:01.213Z",
+          "url": "http://localhost:8080/v1/simulation/sessions/c7181c7b-2929-4b21-97da-7f668d8a446e/finalize",
+          "status": 200,
+          "method": "POST",
+          "resourceType": "fetch",
+          "body": "{\"evaluation\":{\"id\":\"59ad1615-3375-49b4-9737-31c1b56615bb\",\"sessionId\":\"c7181c7b-2929-4b21-97da-7f668d8a446e\",\"strengths\":[\"You kept the interview focused on the presenting complaint.\",\"You gathered clinically useful history before closing the encounter.\"],\"missingQuestions\":[\"onset and progression\",\"pain location\",\"pain character\",\"pain severity\",\"radiation of pain\",\"associated symptoms\"],\"reasoningFeedback\":\"Your history would be stronger if you stated the diagnostic branches you were trying to separate while questioning.\",\"safetyConcerns\":[\"associated symptoms\",\"red-flag symptoms\",\"past med..."
+        },
+        {
+          "at": "2026-04-15T16:40:01.234Z",
+          "url": "http://localhost:8080/v1/simulation/sessions/c7181c7b-2929-4b21-97da-7f668d8a446e",
+          "status": 200,
+          "method": "GET",
+          "resourceType": "fetch",
+          "body": "{\"session\":{\"id\":\"c7181c7b-2929-4b21-97da-7f668d8a446e\",\"userId\":\"f6de9af5-ed56-48a6-a0b5-2b1dbba6ab65\",\"caseId\":\"72a181be-e1c3-4f78-b6bf-0f8b0c5ba1be\",\"status\":\"completed\",\"startedAt\":\"2026-04-15T16:40:00.806123Z\",\"completedAt\":\"2026-04-15T16:40:01.204769Z\",\"case\":{\"id\":\"72a181be-e1c3-4f78-b6bf-0f8b0c5ba1be\",\"slug\":\"chest-pain\",\"title\":\"Chest Pain While Climbing Stairs\",\"chiefComplaint\":\"Chest pain\",\"difficulty\":\"intermediate\",\"data\":{\"persona\":{\"age\":58,\"name\":\"Musa Bello\",\"gender\":\"male\",\"demeanor\":\"worried but cooperative\",\"occupation\":\"bus driver\"},\"appearance\":\"The patient looks anxious ..."
+        }
+      ]
+    },
+    {
+      "route": "logout",
+      "visitedUrl": "http://localhost:3000/login",
+      "status": "working",
+      "checks": [
+        "Sign out returned the browser to /login"
+      ],
+      "errors": [],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiCalls": [
+        {
+          "at": "2026-04-15T16:40:01.342Z",
+          "url": "http://localhost:8080/v1/auth/logout",
+          "status": 200,
+          "method": "POST",
+          "resourceType": "fetch",
+          "body": "{\"ok\":true}\n"
+        }
+      ]
+    }
+  ],
+  "apiCalls": [
+    {
+      "at": "2026-04-15T16:39:59.351Z",
+      "url": "http://localhost:8080/v1/auth/login",
+      "status": 200,
+      "method": "POST",
+      "resourceType": "fetch",
+      "body": "{\"user\":{\"id\":\"f6de9af5-ed56-48a6-a0b5-2b1dbba6ab65\",\"email\":\"student@nexus.local\",\"fullName\":\"Demo Student\",\"role\":\"student\",\"createdAt\":\"2026-04-15T11:54:27.374144Z\"}}\n"
+    },
+    {
+      "at": "2026-04-15T16:39:59.515Z",
+      "url": "http://localhost:8080/v1/dashboard/summary",
+      "status": 200,
+      "method": "GET",
+      "resourceType": "fetch",
+      "body": "{\"conversationCount\":5,\"noteCount\":5,\"documentCount\":2,\"simulationCount\":11,\"recentConversations\":[{\"id\":\"759fb1d4-d836-48c1-b6b6-e36b207c39e1\",\"userId\":\"f6de9af5-ed56-48a6-a0b5-2b1dbba6ab65\",\"title\":\"Give me a short framework for chest pain history...\",\"agentId\":\"orchestrator\",\"createdAt\":\"2026-04-15T13:10:04.052175Z\",\"updatedAt\":\"2026-04-15T16:23:32.070956Z\"},{\"id\":\"0210066c-62c2-4ebb-8e8a-e6354435d1df\",\"userId\":\"f6de9af5-ed56-48a6-a0b5-2b1dbba6ab65\",\"title\":\"Validation check\",\"agentId\":\"orchestrator\",\"createdAt\":\"2026-04-15T12:38:33.402739Z\",\"updatedAt\":\"2026-04-15T13:09:40.419717Z\"},{\"id\":..."
+    },
+    {
+      "at": "2026-04-15T16:39:59.515Z",
+      "url": "http://localhost:8080/v1/auth/me",
+      "status": 200,
+      "method": "GET",
+      "resourceType": "fetch",
+      "body": "{\"user\":{\"id\":\"f6de9af5-ed56-48a6-a0b5-2b1dbba6ab65\",\"email\":\"student@nexus.local\",\"fullName\":\"Demo Student\",\"role\":\"student\",\"createdAt\":\"2026-04-15T11:54:27.374144Z\"}}\n"
+    },
+    {
+      "at": "2026-04-15T16:39:59.515Z",
+      "url": "http://localhost:8080/v1/dashboard/summary",
+      "status": 200,
+      "method": "GET",
+      "resourceType": "fetch",
+      "body": "{\"conversationCount\":5,\"noteCount\":5,\"documentCount\":2,\"simulationCount\":11,\"recentConversations\":[{\"id\":\"759fb1d4-d836-48c1-b6b6-e36b207c39e1\",\"userId\":\"f6de9af5-ed56-48a6-a0b5-2b1dbba6ab65\",\"title\":\"Give me a short framework for chest pain history...\",\"agentId\":\"orchestrator\",\"createdAt\":\"2026-04-15T13:10:04.052175Z\",\"updatedAt\":\"2026-04-15T16:23:32.070956Z\"},{\"id\":\"0210066c-62c2-4ebb-8e8a-e6354435d1df\",\"userId\":\"f6de9af5-ed56-48a6-a0b5-2b1dbba6ab65\",\"title\":\"Validation check\",\"agentId\":\"orchestrator\",\"createdAt\":\"2026-04-15T12:38:33.402739Z\",\"updatedAt\":\"2026-04-15T13:09:40.419717Z\"},{\"id\":..."
+    },
+    {
+      "at": "2026-04-15T16:39:59.673Z",
+      "url": "http://localhost:8080/v1/agents",
+      "status": 200,
+      "method": "GET",
+      "resourceType": "fetch",
+      "body": "{\"agents\":[{\"id\":\"clinical-coach\",\"name\":\"Clinical Coach\",\"description\":\"Evaluates questioning, reasoning, safety, and communication.\",\"createdAt\":\"2026-04-15T11:54:27.49369Z\"},{\"id\":\"librarian\",\"name\":\"Librarian\",\"description\":\"Helps summarize and contextualize medical learning resources.\",\"createdAt\":\"2026-04-15T11:54:27.459812Z\"},{\"id\":\"notes\",\"name\":\"Notes Assistant\",\"description\":\"Turns content into concise study notes, rewrites, and simplified explanations.\",\"createdAt\":\"2026-04-15T11:54:27.467265Z\"},{\"id\":\"orchestrator\",\"name\":\"Orchestrator\",\"description\":\"Routes general clinical reason..."
+    },
+    {
+      "at": "2026-04-15T16:39:59.685Z",
+      "url": "http://localhost:8080/v1/conversations",
+      "status": 200,
+      "method": "GET",
+      "resourceType": "fetch",
+      "body": "{\"conversations\":[{\"id\":\"759fb1d4-d836-48c1-b6b6-e36b207c39e1\",\"userId\":\"f6de9af5-ed56-48a6-a0b5-2b1dbba6ab65\",\"title\":\"Give me a short framework for chest pain history...\",\"agentId\":\"orchestrator\",\"createdAt\":\"2026-04-15T13:10:04.052175Z\",\"updatedAt\":\"2026-04-15T16:23:32.070956Z\"},{\"id\":\"0210066c-62c2-4ebb-8e8a-e6354435d1df\",\"userId\":\"f6de9af5-ed56-48a6-a0b5-2b1dbba6ab65\",\"title\":\"Validation check\",\"agentId\":\"orchestrator\",\"createdAt\":\"2026-04-15T12:38:33.402739Z\",\"updatedAt\":\"2026-04-15T13:09:40.419717Z\"},{\"id\":\"e8391bfd-fcd1-4116-ae6f-1b2d88726c44\",\"userId\":\"f6de9af5-ed56-48a6-a0b5-2b1dbba6..."
+    },
+    {
+      "at": "2026-04-15T16:39:59.685Z",
+      "url": "http://localhost:8080/v1/agents",
+      "status": 200,
+      "method": "GET",
+      "resourceType": "fetch",
+      "body": "{\"agents\":[{\"id\":\"clinical-coach\",\"name\":\"Clinical Coach\",\"description\":\"Evaluates questioning, reasoning, safety, and communication.\",\"createdAt\":\"2026-04-15T11:54:27.49369Z\"},{\"id\":\"librarian\",\"name\":\"Librarian\",\"description\":\"Helps summarize and contextualize medical learning resources.\",\"createdAt\":\"2026-04-15T11:54:27.459812Z\"},{\"id\":\"notes\",\"name\":\"Notes Assistant\",\"description\":\"Turns content into concise study notes, rewrites, and simplified explanations.\",\"createdAt\":\"2026-04-15T11:54:27.467265Z\"},{\"id\":\"orchestrator\",\"name\":\"Orchestrator\",\"description\":\"Routes general clinical reason..."
+    },
+    {
+      "at": "2026-04-15T16:39:59.685Z",
+      "url": "http://localhost:8080/v1/conversations",
+      "status": 200,
+      "method": "GET",
+      "resourceType": "fetch",
+      "body": "{\"conversations\":[{\"id\":\"759fb1d4-d836-48c1-b6b6-e36b207c39e1\",\"userId\":\"f6de9af5-ed56-48a6-a0b5-2b1dbba6ab65\",\"title\":\"Give me a short framework for chest pain history...\",\"agentId\":\"orchestrator\",\"createdAt\":\"2026-04-15T13:10:04.052175Z\",\"updatedAt\":\"2026-04-15T16:23:32.070956Z\"},{\"id\":\"0210066c-62c2-4ebb-8e8a-e6354435d1df\",\"userId\":\"f6de9af5-ed56-48a6-a0b5-2b1dbba6ab65\",\"title\":\"Validation check\",\"agentId\":\"orchestrator\",\"createdAt\":\"2026-04-15T12:38:33.402739Z\",\"updatedAt\":\"2026-04-15T13:09:40.419717Z\"},{\"id\":\"e8391bfd-fcd1-4116-ae6f-1b2d88726c44\",\"userId\":\"f6de9af5-ed56-48a6-a0b5-2b1dbba6..."
+    },
+    {
+      "at": "2026-04-15T16:39:59.703Z",
+      "url": "http://localhost:8080/v1/conversations/759fb1d4-d836-48c1-b6b6-e36b207c39e1/messages",
+      "status": 200,
+      "method": "GET",
+      "resourceType": "fetch",
+      "body": "{\"messages\":[{\"id\":\"b3c509f2-e1bf-4a2c-a751-7376faf9c633\",\"conversationId\":\"759fb1d4-d836-48c1-b6b6-e36b207c39e1\",\"role\":\"user\",\"content\":\"Give me a short framework for chest pain history taking.\",\"status\":\"complete\",\"createdAt\":\"2026-04-15T15:48:57.828306Z\"},{\"id\":\"55d4c12c-7395-45e9-8965-01e01f4b7cec\",\"conversationId\":\"759fb1d4-d836-48c1-b6b6-e36b207c39e1\",\"role\":\"assistant\",\"content\":\"Educational reasoning path:\\n1. Start by clarifying the main problem: Give me a short framework for chest pain history taking.\\n2. Ask for red flags, timing, severity, and key associated symptoms before narrow..."
+    },
+    {
+      "at": "2026-04-15T16:39:59.869Z",
+      "url": "http://localhost:8080/v1/conversations/759fb1d4-d836-48c1-b6b6-e36b207c39e1/messages",
+      "status": 201,
+      "method": "POST",
+      "resourceType": "fetch",
+      "body": "{\"assistantMessage\":{\"id\":\"71346afc-ba0e-4dec-91c4-4decfcdb1360\",\"conversationId\":\"759fb1d4-d836-48c1-b6b6-e36b207c39e1\",\"role\":\"assistant\",\"content\":\"\",\"status\":\"pending\",\"createdAt\":\"2026-04-15T16:39:59.835531Z\"},\"userMessage\":{\"id\":\"1626ca5f-151f-4253-aba5-2865425d7dc3\",\"conversationId\":\"759fb1d4-d836-48c1-b6b6-e36b207c39e1\",\"role\":\"user\",\"content\":\"Give me a short framework for chest pain history taking.\",\"status\":\"complete\",\"createdAt\":\"2026-04-15T16:39:59.829015Z\"}}\n"
+    },
+    {
+      "at": "2026-04-15T16:39:59.874Z",
+      "url": "http://localhost:8080/v1/conversations",
+      "status": 200,
+      "method": "GET",
+      "resourceType": "fetch",
+      "body": "{\"conversations\":[{\"id\":\"759fb1d4-d836-48c1-b6b6-e36b207c39e1\",\"userId\":\"f6de9af5-ed56-48a6-a0b5-2b1dbba6ab65\",\"title\":\"Give me a short framework for chest pain history...\",\"agentId\":\"orchestrator\",\"createdAt\":\"2026-04-15T13:10:04.052175Z\",\"updatedAt\":\"2026-04-15T16:39:59.83918Z\"},{\"id\":\"0210066c-62c2-4ebb-8e8a-e6354435d1df\",\"userId\":\"f6de9af5-ed56-48a6-a0b5-2b1dbba6ab65\",\"title\":\"Validation check\",\"agentId\":\"orchestrator\",\"createdAt\":\"2026-04-15T12:38:33.402739Z\",\"updatedAt\":\"2026-04-15T13:09:40.419717Z\"},{\"id\":\"e8391bfd-fcd1-4116-ae6f-1b2d88726c44\",\"userId\":\"f6de9af5-ed56-48a6-a0b5-2b1dbba6a..."
+    },
+    {
+      "at": "2026-04-15T16:40:00.088Z",
+      "url": "http://localhost:8080/v1/conversations/759fb1d4-d836-48c1-b6b6-e36b207c39e1/stream?assistantMessageId=71346afc-ba0e-4dec-91c4-4decfcdb1360",
+      "status": "FAILED",
+      "method": "GET",
+      "resourceType": "eventsource",
+      "body": "net::ERR_ABORTED"
+    },
+    {
+      "at": "2026-04-15T16:40:00.092Z",
+      "url": "http://localhost:8080/v1/conversations/759fb1d4-d836-48c1-b6b6-e36b207c39e1/stream?assistantMessageId=71346afc-ba0e-4dec-91c4-4decfcdb1360",
+      "status": 200,
+      "method": "GET",
+      "resourceType": "eventsource",
+      "body": "<<unavailable: response.text: Protocol error (Network.getResponseBody): No data found for resource with given identifier>>"
+    },
+    {
+      "at": "2026-04-15T16:40:00.102Z",
+      "url": "http://localhost:8080/v1/documents",
+      "status": 200,
+      "method": "GET",
+      "resourceType": "fetch",
+      "body": "{\"documents\":[{\"id\":\"4fc8d32e-93ce-477a-b830-1baae904b902\",\"slug\":\"abdominal-pain-reasoning\",\"title\":\"Abdominal Pain Reasoning for Early Learners\",\"type\":\"article\",\"summary\":\"A study-oriented overview of abdominal pain location, red flags, and useful questioning habits.\",\"content\":\"Abdominal pain evaluation begins with the site of pain, onset, progression, character, severity, aggravating and relieving factors, bowel symptoms, urinary symptoms, gynecologic context when relevant, appetite, vomiting, and fever. Learners should remember that migration of pain, guarding, systemic upset, and inabil..."
+    },
+    {
+      "at": "2026-04-15T16:40:00.102Z",
+      "url": "http://localhost:8080/v1/notes",
+      "status": 200,
+      "method": "GET",
+      "resourceType": "fetch",
+      "body": "{\"notes\":[{\"id\":\"59ae0b93-03b5-4be4-9639-fd6d684ce966\",\"userId\":\"f6de9af5-ed56-48a6-a0b5-2b1dbba6ab65\",\"sourceDocumentId\":\"4fc8d32e-93ce-477a-b830-1baae904b902\",\"title\":\"Chest pain study note Verification 1776270213175\",\"content\":\"Abdominal pain evaluation begins with the site of pain, onset, progression, character, severity, aggravating and relieving factors, bowel symptoms, urinary symptoms, gynecologic context when relevant, appetite, vomiting, and fever. Learners should remember that migration of pain, guarding, systemic upset, and inability to tolerate oral intake may signal a more urgent..."
+    },
+    {
+      "at": "2026-04-15T16:40:00.106Z",
+      "url": "http://localhost:8080/v1/documents",
+      "status": 200,
+      "method": "GET",
+      "resourceType": "fetch",
+      "body": "{\"documents\":[{\"id\":\"4fc8d32e-93ce-477a-b830-1baae904b902\",\"slug\":\"abdominal-pain-reasoning\",\"title\":\"Abdominal Pain Reasoning for Early Learners\",\"type\":\"article\",\"summary\":\"A study-oriented overview of abdominal pain location, red flags, and useful questioning habits.\",\"content\":\"Abdominal pain evaluation begins with the site of pain, onset, progression, character, severity, aggravating and relieving factors, bowel symptoms, urinary symptoms, gynecologic context when relevant, appetite, vomiting, and fever. Learners should remember that migration of pain, guarding, systemic upset, and inabil..."
+    },
+    {
+      "at": "2026-04-15T16:40:00.106Z",
+      "url": "http://localhost:8080/v1/notes",
+      "status": 200,
+      "method": "GET",
+      "resourceType": "fetch",
+      "body": "{\"notes\":[{\"id\":\"59ae0b93-03b5-4be4-9639-fd6d684ce966\",\"userId\":\"f6de9af5-ed56-48a6-a0b5-2b1dbba6ab65\",\"sourceDocumentId\":\"4fc8d32e-93ce-477a-b830-1baae904b902\",\"title\":\"Chest pain study note Verification 1776270213175\",\"content\":\"Abdominal pain evaluation begins with the site of pain, onset, progression, character, severity, aggravating and relieving factors, bowel symptoms, urinary symptoms, gynecologic context when relevant, appetite, vomiting, and fever. Learners should remember that migration of pain, guarding, systemic upset, and inability to tolerate oral intake may signal a more urgent..."
+    },
+    {
+      "at": "2026-04-15T16:40:00.274Z",
+      "url": "http://localhost:8080/v1/notes",
+      "status": 200,
+      "method": "GET",
+      "resourceType": "fetch",
+      "body": "{\"notes\":[{\"id\":\"59ae0b93-03b5-4be4-9639-fd6d684ce966\",\"userId\":\"f6de9af5-ed56-48a6-a0b5-2b1dbba6ab65\",\"sourceDocumentId\":\"4fc8d32e-93ce-477a-b830-1baae904b902\",\"title\":\"Chest pain study note Verification 1776270213175\",\"content\":\"Abdominal pain evaluation begins with the site of pain, onset, progression, character, severity, aggravating and relieving factors, bowel symptoms, urinary symptoms, gynecologic context when relevant, appetite, vomiting, and fever. Learners should remember that migration of pain, guarding, systemic upset, and inability to tolerate oral intake may signal a more urgent..."
+    },
+    {
+      "at": "2026-04-15T16:40:00.274Z",
+      "url": "http://localhost:8080/v1/documents",
+      "status": 200,
+      "method": "GET",
+      "resourceType": "fetch",
+      "body": "{\"documents\":[{\"id\":\"4fc8d32e-93ce-477a-b830-1baae904b902\",\"slug\":\"abdominal-pain-reasoning\",\"title\":\"Abdominal Pain Reasoning for Early Learners\",\"type\":\"article\",\"summary\":\"A study-oriented overview of abdominal pain location, red flags, and useful questioning habits.\",\"content\":\"Abdominal pain evaluation begins with the site of pain, onset, progression, character, severity, aggravating and relieving factors, bowel symptoms, urinary symptoms, gynecologic context when relevant, appetite, vomiting, and fever. Learners should remember that migration of pain, guarding, systemic upset, and inabil..."
+    },
+    {
+      "at": "2026-04-15T16:40:00.283Z",
+      "url": "http://localhost:8080/v1/notes",
+      "status": 200,
+      "method": "GET",
+      "resourceType": "fetch",
+      "body": "{\"notes\":[{\"id\":\"59ae0b93-03b5-4be4-9639-fd6d684ce966\",\"userId\":\"f6de9af5-ed56-48a6-a0b5-2b1dbba6ab65\",\"sourceDocumentId\":\"4fc8d32e-93ce-477a-b830-1baae904b902\",\"title\":\"Chest pain study note Verification 1776270213175\",\"content\":\"Abdominal pain evaluation begins with the site of pain, onset, progression, character, severity, aggravating and relieving factors, bowel symptoms, urinary symptoms, gynecologic context when relevant, appetite, vomiting, and fever. Learners should remember that migration of pain, guarding, systemic upset, and inability to tolerate oral intake may signal a more urgent..."
+    },
+    {
+      "at": "2026-04-15T16:40:00.287Z",
+      "url": "http://localhost:8080/v1/documents",
+      "status": 200,
+      "method": "GET",
+      "resourceType": "fetch",
+      "body": "{\"documents\":[{\"id\":\"4fc8d32e-93ce-477a-b830-1baae904b902\",\"slug\":\"abdominal-pain-reasoning\",\"title\":\"Abdominal Pain Reasoning for Early Learners\",\"type\":\"article\",\"summary\":\"A study-oriented overview of abdominal pain location, red flags, and useful questioning habits.\",\"content\":\"Abdominal pain evaluation begins with the site of pain, onset, progression, character, severity, aggravating and relieving factors, bowel symptoms, urinary symptoms, gynecologic context when relevant, appetite, vomiting, and fever. Learners should remember that migration of pain, guarding, systemic upset, and inabil..."
+    },
+    {
+      "at": "2026-04-15T16:40:00.408Z",
+      "url": "http://localhost:8080/v1/notes/59ae0b93-03b5-4be4-9639-fd6d684ce966",
+      "status": 200,
+      "method": "PATCH",
+      "resourceType": "fetch",
+      "body": "{\"note\":{\"id\":\"59ae0b93-03b5-4be4-9639-fd6d684ce966\",\"userId\":\"f6de9af5-ed56-48a6-a0b5-2b1dbba6ab65\",\"sourceDocumentId\":\"4fc8d32e-93ce-477a-b830-1baae904b902\",\"title\":\"Chest pain study note Verification 1776271200283\",\"content\":\"Initial note content for Verification 1776271200283.\",\"createdAt\":\"2026-04-15T12:38:09.816122Z\",\"updatedAt\":\"2026-04-15T16:40:00.380775Z\"}}\n"
+    },
+    {
+      "at": "2026-04-15T16:40:00.550Z",
+      "url": "http://localhost:8080/v1/notes/59ae0b93-03b5-4be4-9639-fd6d684ce966/transform",
+      "status": 200,
+      "method": "POST",
+      "resourceType": "fetch",
+      "body": "{\"note\":{\"id\":\"59ae0b93-03b5-4be4-9639-fd6d684ce966\",\"userId\":\"f6de9af5-ed56-48a6-a0b5-2b1dbba6ab65\",\"sourceDocumentId\":\"4fc8d32e-93ce-477a-b830-1baae904b902\",\"title\":\"Chest pain study note Verification 1776271200283\",\"content\":\"Abdominal pain evaluation begins with the site of pain, onset, progression, character, severity, aggravating and relieving factors, bowel symptoms, urinary symptoms, gynecologic context when relevant, appetite, vomiting, and fever. Learners should remember that migration of pain, guarding, systemic upset, and inability to tolerate oral intake may signal a more urgent s..."
+    },
+    {
+      "at": "2026-04-15T16:40:00.758Z",
+      "url": "http://localhost:8080/v1/simulation/cases",
+      "status": 200,
+      "method": "GET",
+      "resourceType": "fetch",
+      "body": "{\"cases\":[{\"id\":\"72a181be-e1c3-4f78-b6bf-0f8b0c5ba1be\",\"slug\":\"chest-pain\",\"title\":\"Chest Pain While Climbing Stairs\",\"chiefComplaint\":\"Chest pain\",\"difficulty\":\"intermediate\",\"data\":{\"persona\":{\"age\":58,\"name\":\"Musa Bello\",\"gender\":\"male\",\"demeanor\":\"worried but cooperative\",\"occupation\":\"bus driver\"},\"appearance\":\"The patient looks anxious and mildly sweaty but is speaking in full sentences.\",\"mustAskTopics\":[\"onset\",\"location\",\"character\",\"severity\",\"radiation\",\"associated_symptoms\",\"aggravating_factors\",\"relieving_factors\",\"past_medical_history\",\"medications\",\"social_history\",\"family_histo..."
+    },
+    {
+      "at": "2026-04-15T16:40:00.758Z",
+      "url": "http://localhost:8080/v1/simulation/cases",
+      "status": 200,
+      "method": "GET",
+      "resourceType": "fetch",
+      "body": "{\"cases\":[{\"id\":\"72a181be-e1c3-4f78-b6bf-0f8b0c5ba1be\",\"slug\":\"chest-pain\",\"title\":\"Chest Pain While Climbing Stairs\",\"chiefComplaint\":\"Chest pain\",\"difficulty\":\"intermediate\",\"data\":{\"persona\":{\"age\":58,\"name\":\"Musa Bello\",\"gender\":\"male\",\"demeanor\":\"worried but cooperative\",\"occupation\":\"bus driver\"},\"appearance\":\"The patient looks anxious and mildly sweaty but is speaking in full sentences.\",\"mustAskTopics\":[\"onset\",\"location\",\"character\",\"severity\",\"radiation\",\"associated_symptoms\",\"aggravating_factors\",\"relieving_factors\",\"past_medical_history\",\"medications\",\"social_history\",\"family_histo..."
+    },
+    {
+      "at": "2026-04-15T16:40:00.819Z",
+      "url": "http://localhost:8080/v1/simulation/sessions",
+      "status": 201,
+      "method": "POST",
+      "resourceType": "fetch",
+      "body": "{\"session\":{\"id\":\"c7181c7b-2929-4b21-97da-7f668d8a446e\",\"userId\":\"f6de9af5-ed56-48a6-a0b5-2b1dbba6ab65\",\"caseId\":\"72a181be-e1c3-4f78-b6bf-0f8b0c5ba1be\",\"status\":\"active\",\"startedAt\":\"2026-04-15T16:40:00.806123Z\",\"case\":{\"id\":\"72a181be-e1c3-4f78-b6bf-0f8b0c5ba1be\",\"slug\":\"chest-pain\",\"title\":\"Chest Pain While Climbing Stairs\",\"chiefComplaint\":\"Chest pain\",\"difficulty\":\"intermediate\",\"data\":{\"persona\":{\"age\":58,\"name\":\"Musa Bello\",\"gender\":\"male\",\"demeanor\":\"worried but cooperative\",\"occupation\":\"bus driver\"},\"appearance\":\"The patient looks anxious and mildly sweaty but is speaking in full sente..."
+    },
+    {
+      "at": "2026-04-15T16:40:00.964Z",
+      "url": "http://localhost:8080/v1/simulation/sessions/c7181c7b-2929-4b21-97da-7f668d8a446e",
+      "status": 200,
+      "method": "GET",
+      "resourceType": "fetch",
+      "body": "{\"session\":{\"id\":\"c7181c7b-2929-4b21-97da-7f668d8a446e\",\"userId\":\"f6de9af5-ed56-48a6-a0b5-2b1dbba6ab65\",\"caseId\":\"72a181be-e1c3-4f78-b6bf-0f8b0c5ba1be\",\"status\":\"active\",\"startedAt\":\"2026-04-15T16:40:00.806123Z\",\"case\":{\"id\":\"72a181be-e1c3-4f78-b6bf-0f8b0c5ba1be\",\"slug\":\"chest-pain\",\"title\":\"Chest Pain While Climbing Stairs\",\"chiefComplaint\":\"Chest pain\",\"difficulty\":\"intermediate\",\"data\":{\"persona\":{\"age\":58,\"name\":\"Musa Bello\",\"gender\":\"male\",\"demeanor\":\"worried but cooperative\",\"occupation\":\"bus driver\"},\"appearance\":\"The patient looks anxious and mildly sweaty but is speaking in full sente..."
+    },
+    {
+      "at": "2026-04-15T16:40:00.964Z",
+      "url": "http://localhost:8080/v1/simulation/sessions/c7181c7b-2929-4b21-97da-7f668d8a446e",
+      "status": 200,
+      "method": "GET",
+      "resourceType": "fetch",
+      "body": "{\"session\":{\"id\":\"c7181c7b-2929-4b21-97da-7f668d8a446e\",\"userId\":\"f6de9af5-ed56-48a6-a0b5-2b1dbba6ab65\",\"caseId\":\"72a181be-e1c3-4f78-b6bf-0f8b0c5ba1be\",\"status\":\"active\",\"startedAt\":\"2026-04-15T16:40:00.806123Z\",\"case\":{\"id\":\"72a181be-e1c3-4f78-b6bf-0f8b0c5ba1be\",\"slug\":\"chest-pain\",\"title\":\"Chest Pain While Climbing Stairs\",\"chiefComplaint\":\"Chest pain\",\"difficulty\":\"intermediate\",\"data\":{\"persona\":{\"age\":58,\"name\":\"Musa Bello\",\"gender\":\"male\",\"demeanor\":\"worried but cooperative\",\"occupation\":\"bus driver\"},\"appearance\":\"The patient looks anxious and mildly sweaty but is speaking in full sente..."
+    },
+    {
+      "at": "2026-04-15T16:40:01.102Z",
+      "url": "http://localhost:8080/v1/simulation/sessions/c7181c7b-2929-4b21-97da-7f668d8a446e/turns",
+      "status": 200,
+      "method": "POST",
+      "resourceType": "fetch",
+      "body": "{\"session\":{\"id\":\"c7181c7b-2929-4b21-97da-7f668d8a446e\",\"userId\":\"f6de9af5-ed56-48a6-a0b5-2b1dbba6ab65\",\"caseId\":\"72a181be-e1c3-4f78-b6bf-0f8b0c5ba1be\",\"status\":\"active\",\"startedAt\":\"2026-04-15T16:40:00.806123Z\",\"case\":{\"id\":\"72a181be-e1c3-4f78-b6bf-0f8b0c5ba1be\",\"slug\":\"chest-pain\",\"title\":\"Chest Pain While Climbing Stairs\",\"chiefComplaint\":\"Chest pain\",\"difficulty\":\"intermediate\",\"data\":{\"persona\":{\"age\":58,\"name\":\"Musa Bello\",\"gender\":\"male\",\"demeanor\":\"worried but cooperative\",\"occupation\":\"bus driver\"},\"appearance\":\"The patient looks anxious and mildly sweaty but is speaking in full sente..."
+    },
+    {
+      "at": "2026-04-15T16:40:01.213Z",
+      "url": "http://localhost:8080/v1/simulation/sessions/c7181c7b-2929-4b21-97da-7f668d8a446e/finalize",
+      "status": 200,
+      "method": "POST",
+      "resourceType": "fetch",
+      "body": "{\"evaluation\":{\"id\":\"59ad1615-3375-49b4-9737-31c1b56615bb\",\"sessionId\":\"c7181c7b-2929-4b21-97da-7f668d8a446e\",\"strengths\":[\"You kept the interview focused on the presenting complaint.\",\"You gathered clinically useful history before closing the encounter.\"],\"missingQuestions\":[\"onset and progression\",\"pain location\",\"pain character\",\"pain severity\",\"radiation of pain\",\"associated symptoms\"],\"reasoningFeedback\":\"Your history would be stronger if you stated the diagnostic branches you were trying to separate while questioning.\",\"safetyConcerns\":[\"associated symptoms\",\"red-flag symptoms\",\"past med..."
+    },
+    {
+      "at": "2026-04-15T16:40:01.234Z",
+      "url": "http://localhost:8080/v1/simulation/sessions/c7181c7b-2929-4b21-97da-7f668d8a446e",
+      "status": 200,
+      "method": "GET",
+      "resourceType": "fetch",
+      "body": "{\"session\":{\"id\":\"c7181c7b-2929-4b21-97da-7f668d8a446e\",\"userId\":\"f6de9af5-ed56-48a6-a0b5-2b1dbba6ab65\",\"caseId\":\"72a181be-e1c3-4f78-b6bf-0f8b0c5ba1be\",\"status\":\"completed\",\"startedAt\":\"2026-04-15T16:40:00.806123Z\",\"completedAt\":\"2026-04-15T16:40:01.204769Z\",\"case\":{\"id\":\"72a181be-e1c3-4f78-b6bf-0f8b0c5ba1be\",\"slug\":\"chest-pain\",\"title\":\"Chest Pain While Climbing Stairs\",\"chiefComplaint\":\"Chest pain\",\"difficulty\":\"intermediate\",\"data\":{\"persona\":{\"age\":58,\"name\":\"Musa Bello\",\"gender\":\"male\",\"demeanor\":\"worried but cooperative\",\"occupation\":\"bus driver\"},\"appearance\":\"The patient looks anxious ..."
+    },
+    {
+      "at": "2026-04-15T16:40:01.342Z",
+      "url": "http://localhost:8080/v1/auth/logout",
+      "status": 200,
+      "method": "POST",
+      "resourceType": "fetch",
+      "body": "{\"ok\":true}\n"
+    }
+  ],
+  "consoleMessages": [],
+  "pageExceptions": []
+}

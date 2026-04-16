@@ -6,17 +6,15 @@ from app.models.schemas import (
     TextToSpeechRequest,
     TextToSpeechResponse,
 )
+from app.runtime.service import AgentRuntime
 
 
 class VoiceService:
-    def __init__(self, stt_provider: str, tts_provider: str) -> None:
-        self.stt_provider = stt_provider
-        self.tts_provider = tts_provider
+    def __init__(self, runtime: AgentRuntime) -> None:
+        self.runtime = runtime
 
     def speech_to_text(self, request: SpeechToTextRequest) -> SpeechToTextResponse:
-        transcript = request.mock_transcript or "Mock transcription placeholder."
-        return SpeechToTextResponse(transcript=transcript, provider=self.stt_provider)
+        return self.runtime.speech_to_text(request)
 
     def text_to_speech(self, request: TextToSpeechRequest) -> TextToSpeechResponse:
-        return TextToSpeechResponse(audio_text=request.text, provider=self.tts_provider)
-
+        return self.runtime.text_to_speech(request)
